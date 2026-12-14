@@ -83,6 +83,7 @@
   "docs/fb/graph.md",
   "docs/fb/control-loop.md",
   "docs/fb/learning.md",
+  "skills/fb-lane/SKILL.md",
   "skills/fb-lane-coordination/SKILL.md",
   "skills/project-coordination-setup/SKILL.md",
   "skills/fb-setup/SKILL.md",

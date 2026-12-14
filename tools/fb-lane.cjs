@@ -5299,9 +5299,8 @@ Read [the FB harness](docs/fb/README.md) after using
 \`PROJECT_BOARD.md\` only when the compact packet is insufficient or
 contradictory. Use the focused page that matches the task:
 
-Start in whichever evidence-producing workstream matches the question whenever
-planning or evidence is useful: User, Business, Design, Tech, Discovery, or
-Bugs. Product/BFM is the control centre, not universal intake. Relevant
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
+Relevant
 workstreams create handoffs ready for Product
 intake; ready is neither approval nor execution authority. \`$bfm\` freezes
 intake, and Product must disposition every candidate before source execution.
@@ -5515,9 +5514,9 @@ When a sidechat prepares work for Product/BFM, use this output shape:
 *   **Latest Update**:
     *   *2026-06-15*: Scoped task and marked ready for execution.
 
-### Workstream-first route
+### Product-first route
 - Visible workflow: Goal → Split → only the relevant workstreams → Verify evidence → Merge findings → Implement → Verify candidate → One clear result.
-- Start in whichever evidence-producing workstream matches the question whenever planning or evidence is useful. User is selected for user needs, outcomes, requirements, feedback, acceptance criteria, or product priorities; Product/BFM is the control centre, not universal intake.
+- Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. Record one indexed outcome and link the relevant cards. User is selected for user needs, outcomes, requirements, feedback, acceptance criteria, or product priorities; Product/BFM is the control centre.
 - Relevant workstreams investigate and use **Send this to Product.** to create handoffs ready for Product intake. Ready status is neither approval nor execution authority.
 - After the user says \`$bfm\` in Product/BFM, Product/BFM freezes intake and must disposition every candidate before source execution. It scans all six evidence-producing workstreams, reconciles duplicates, conflicts, dependencies, and priorities, then records the consolidated Project Start Brief and Build Brief for **Include now** candidates.
 - Setup and BFM mutate only the active canonical checkout. Before execution, Product/BFM shows the complete intake ledger across all six evidence workstreams plus the control centre. Checkout moves use transactional migration and keep former roots quarantined and recoverable.
@@ -5683,12 +5682,12 @@ If Product/BFM sees repeated workflow failure, coordination friction, stale stat
   console.log('🚀 QUICK START GUIDE: HOW TO USE FB RIGHT AWAY');
   console.log('======================================================================');
   console.log('1. Describe your new project normally.');
-  console.log('2. FB starts in whichever evidence-producing workstream matches the question: User, Business, Design, Tech, Discovery, or Bugs. Product/BFM is the control centre.');
+  console.log('2. Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.');
   console.log('3. Relevant workstreams investigate and create handoffs ready for Product intake; ready is a candidate, not execution authority.');
   console.log('4. When actionable handoffs are ready, say $bfm in Product/BFM. From the active canonical checkout, Product/BFM scans all six workstreams, shows the separate control-centre inputs, and must disposition every candidate before sequencing Include now work into the Project Start Brief and Build Brief.');
   console.log('5. BFM stops at Ready to ship. Only Push Live authorizes release.');
   console.log('======================================================================');
-  console.log('👉 Codex: Start a new thread, describe a new project normally, or use `$fb-lane status` for returning-project health.');
+  console.log('👉 Codex: Describe your goal in Product/BFM, or use `$fb-lane status` for returning-project health.');
   console.log('👉 For detailed rules, boundaries, and manual commands, check AGENTS.md.\n');
   if (onboarding.shouldPrompt) {
     console.log('Meet FB — Focus Bridge. FB has six evidence-producing workstreams plus one Product/BFM control centre and seven pinned repository-scoped Codex tasks.');

@@ -10,6 +10,12 @@ CLI with an explicit target repository; preserve all existing authority gates.
 
 # Set up an FB-coordinated project
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
+Follow [Product intake](../../docs/fb/start.md#how-product-distributes-a-request).
+Reuse one indexed outcome and link the relevant cards. No self-forwarding.
+Discussion and routing can happen before `$bfm`. Only an explicit user
+`$bfm` in Product/BFM starts implementation. Setup and notices stay passive.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
@@ -214,7 +220,7 @@ recoverable; retirement requires fresh matching evidence and explicit approval.
 Do not recreate migration discovery or drift rules in this skill.
 
 The installed [start.md](../../docs/fb/start.md) defines the single public
-workstream-first path: **Goal → Split → only the relevant workstreams → Verify
+Product-first path: **Goal → Split → only the relevant workstreams → Verify
 evidence → Merge findings → Implement → Verify candidate → One clear result**.
 Relevant workstreams use **Send this to Product.** to create handoffs ready for Product
 intake; ready is queued for Product review, not approval or execution. Only

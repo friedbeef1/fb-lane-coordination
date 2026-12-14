@@ -210,7 +210,7 @@ test('active coordination, Product, BFM, lane, setup, and quickstart skills rout
 test('canonical eval catalog defines three complete beginner scenarios at shadow authority', () => {
   const canonical = read('docs/fb/evals.md');
   const packaged = read('plugins/fb-lane-coordination/docs/fb/evals.md');
-  const expectedScenarios = ['EVAL-HARNESS-MODE-001 — Beginner workstream-first route', 'Beginner status clarity', 'Stop and recovery clarity'];
+  const expectedScenarios = ['EVAL-HARNESS-MODE-001 — Beginner Product-first route', 'Beginner status clarity', 'Stop and recovery clarity'];
   for (const [label, source] of [['canonical', canonical], ['packaged', packaged]]) {
     const catalog = section(source, 'Beginner experience shadow scenarios');
     const actualScenarios = [...catalog.matchAll(/^###\s+(.+)$/gm)].map(match => match[1]);
@@ -227,22 +227,22 @@ test('canonical eval catalog defines three complete beginner scenarios at shadow
   }
   assert.match(catalog, /internal evidence[\s\S]*durable records/i);
   assert.match(catalog, /beginner updates[\s\S]*(?:judge|judgment)/i);
-  const workstreamFirst = section(catalog, expectedScenarios[0], 3);
-  assert.match(workstreamFirst, /one visible workstream-first route/i);
-  assert.match(workstreamFirst, /conditional User selection/i);
-  assert.match(workstreamFirst, /Product\/BFM[\s\S]*control centre/i);
-  assert.match(workstreamFirst, /ready handoffs[\s\S]*`\$bfm`[\s\S]*Product reconciliation[\s\S]*Project Start Brief[\s\S]*Build Brief/i);
-  assert.doesNotMatch(workstreamFirst, /simple task|coordinated planning|Approved Build For Me|three visible responses|mode rationale|exact Build For Me transition/i);
+  const productFirst = section(catalog, expectedScenarios[0], 3);
+  assert.match(productFirst, /one visible Product-first route/i);
+  assert.match(productFirst, /conditional User selection/i);
+  assert.match(productFirst, /Product\/BFM[\s\S]*control centre/i);
+  assert.match(productFirst, /ready handoffs[\s\S]*`\$bfm`[\s\S]*Product reconciliation[\s\S]*Project Start Brief[\s\S]*Build Brief/i);
+  assert.doesNotMatch(productFirst, /simple task|coordinated planning|Approved Build For Me|three visible responses|mode rationale|exact Build For Me transition/i);
   assert.doesNotMatch(catalog, /Authority:\s*(?:advisory|blocking|mechanical)/i);
 });
 
-test('onboarding exposes one workstream-first path and reconciles only after $bfm', () => {
+test('onboarding exposes one Product-first path and reconciles only after $bfm', () => {
   const start = read('docs/fb/start.md');
   assert.doesNotMatch(start, /^## Choose the mode|^### (?:Simple task|Coordinated planning|Approved Build For Me)/m);
   assert.doesNotMatch(start, /Normal Codex|Quick BFM|Full BFM/);
-  assert.match(start, /six evidence-producing workstreams[\s\S]*start in the matching\s+workstream/i);
+  assert.match(start, /six evidence-producing workstreams[\s\S]*start in Product\/BFM by default/i);
   assert.match(start, /\*\*User:\*\*[^\n]*(?:user needs|user outcomes|requirements|feedback|acceptance criteria|product-priority)/i);
-  assert.match(start, /Product\/BFM[\s\S]*not a seventh evidence-producing workstream[\s\S]*universal intake coordinator/i);
+  assert.match(start, /Product\/BFM[\s\S]*Direct specialist chats remain optional[\s\S]*one indexed[\s\S]*not a seventh evidence-producing workstream/i);
   assert.match(start, /ready for Product intake/i);
   assert.match(start, /None relevant[^\n]*only[^\n]*six-workstream (?:scan|report)/i);
   const publicSequence = section(start, 'The single public sequence');

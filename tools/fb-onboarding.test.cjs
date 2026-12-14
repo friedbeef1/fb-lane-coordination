@@ -902,7 +902,16 @@ test('new task prompts remain idle and carry distinct workstream instructions', 
   assert.match(prompts[0], /reconcil(?:e|iation)/i);
   assert.match(prompts[0], /execut(?:e|ion)/i);
   assert.match(prompts[0], /verification|verify/i);
-  assert.match(prompts[0], /remain idle[\s\S]*until[\s\S]*\$bfm/i);
+  const product = prompts[0];
+  assert.match(product, /remain idle.*until a user request arrives/i);
+  assert.match(product, /Start in Product\/BFM by default.*Direct specialist chats remain optional/);
+  assert.match(product, /Discuss and record actionable requests before .*?\$bfm.*Reuse one indexed outcome/);
+  assert.match(product, /Only an explicit user .*\$bfm.* starts implementation.*passive notice never invokes it/i);
+  assert.doesNotMatch(product, /remain idle.*until the user invokes/i);
+  for (const specialist of prompts.slice(1)) {
+    assert.match(specialist, /until the user asks a concrete question/);
+    assert.doesNotMatch(specialist, /starts implementation/);
+  }
   assert.doesNotMatch(prompts[0], /planning and evidence task|create a repository-local handoff/i);
   assert.match(prompts[1], /user outcome/i);
   assert.match(prompts[1], /planning and evidence workstream/i);
@@ -930,6 +939,21 @@ test('manual fallback is honest and paste-ready for only missing workstreams', (
   assert.match(fallback, /create.*Bugs/i);
   assert.doesNotMatch(fallback, /create.*Product\/User/i);
   assert.match(fallback, /paste/i);
+});
+
+test('Product and specialist entry points share one routing contract', () => {
+  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  for (const key of ['fb-product', 'bfm', 'fb-lane', 'fb-lane-coordination', 'fb-setup', 'project-coordination-setup']) {
+    const skill = read(`skills/${key}/SKILL.md`);
+    assert.match(skill, /Start in Product\/BFM by default/, key);
+    assert.match(skill, /Direct specialist chats remain optional/, key);
+    assert.doesNotMatch(skill, /not\s+universal intake|start in whichever workstream/i, key);
+  }
+  const start = read('docs/fb/start.md');
+  assert.match(start, /one indexed handoff per outcome/);
+  assert.match(start, /If delivery cannot be verified, mark it pending/);
+  assert.match(start, /Only an explicit user `\$bfm` in Product\/BFM starts implementation/);
+  assert.match(start, /Only \*\*Push Live\*\* authorises public release/);
 });
 
 test('BFM fails safely when Codex cannot prove a complete repository task inventory', () => {

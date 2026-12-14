@@ -68,7 +68,7 @@ assert.deepStrictEqual(
 
 function assertPublicRouteContract(label, source) {
   const renderedSource = source.replace(/\\`/g, '`');
-  assert.match(renderedSource, /start in whichever evidence-producing workstream matches the question/i, `${label} must expose workstream-first intake`);
+  assert.match(renderedSource, /Start in Product\/BFM by default[\s\S]*Direct specialist chats remain optional/i, `${label} must expose Product-first intake`);
   assert.match(renderedSource, /(?:handoffs? ready for Product\s+intake|ready handoffs?)[\s\S]*\$bfm[\s\S]*(?:Product\s+(?:freezes intake|scans|reconcile)|disposition every candidate)/i, `${label} must expose the handoff-to-reconciliation boundary`);
   assert.doesNotMatch(renderedSource, /\*\*(?:Simple task|Coordinated planning|Approved Build For Me)/i, `${label} must not expose mode choices`);
 }
@@ -1013,7 +1013,7 @@ function assertCodexBootstrap(args) {
     assert.doesNotMatch(board + agents, /Mode Selection Trigger Rule|normal\/simple|FB light/i, 'generated coordination guidance must not expose internal mode routing');
     assert.match(agents, /handoffs ready for Product\s+intake[\s\S]*ready is neither approval nor execution authority[\s\S]*`\$bfm` freezes[\s\S]*disposition every candidate[\s\S]*Project Start[\s\S]*Brief and Build Brief[\s\S]*BFM executes the approved graph sequence/i, 'generated AGENTS must preserve Product intake, disposition, reconciliation briefs, and graph execution order');
     assert.match(output, /Describe your new project normally/, 'bootstrap quick start must lead with normal project description');
-    assert.match(output, /starts in whichever evidence-producing workstream matches the question/, 'bootstrap quick start must explain workstream-first intake');
+    assert.match(output, /Start in Product\/BFM by default[\s\S]*Direct specialist chats remain optional/, 'bootstrap quick start must explain Product-first intake');
     assert.match(output, /Relevant workstreams investigate and create handoffs ready for Product intake/, 'bootstrap quick start must explain relevant workstream output');
     assert.match(output, /actionable handoffs are ready, say \$bfm in Product\/BFM[\s\S]*Product\/BFM scans all six[\s\S]*disposition every candidate[\s\S]*Project Start Brief and Build Brief/, 'bootstrap quick start must preserve Product intake, disposition, and reconciliation after $bfm');
     assert.ok(!output.includes(exactBuildMessage), 'bootstrap completion must not announce that Build For Me execution is starting');

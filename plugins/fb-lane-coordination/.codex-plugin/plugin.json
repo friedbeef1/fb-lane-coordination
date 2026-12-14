@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Flow Builder (FB)",
     "shortDescription": "Deep talks. Coordinated work.",
-    "longDescription": "Explore product questions deeply across User, Business, Design, Tech, Discovery and Bugs workstreams. Product/BFM (Build For Me) brings their handoffs together into one explained plan: priorities, dependencies, blockers, deferrals and stakeholder trade-offs. Preview what will happen before implementation. Codex executes the work; Flow Builder supplies repository-local coordination, evidence and release boundaries. Requires Codex with local filesystem, Git and Node.js access. Sidebar automation depends on available Codex task controls and otherwise provides a manual fallback. No FB-hosted service or required MCP server. Existing chats and project work are preserved by the upgrade workflow. This beta does not guarantee conflict-free execution, time savings or token savings.",
+    "longDescription": "Start in Product/BFM (Build For Me) with one goal. Product routes relevant questions across six workstreams, explains priorities and sequences delivery. You can also talk directly to User, Business, Design, Tech, Discovery or Bugs in the pinned sidebar chats. Only $bfm in Product starts implementation. Push Live authorizes release. Requires Codex with local filesystem, Git and Node.js access. Sidebar automation depends on available Codex task controls and otherwise provides a manual fallback. No FB-hosted service or required MCP server. Existing chats and project work are preserved by the upgrade workflow. This beta does not guarantee conflict-free execution, time savings or token savings.",
     "developerName": "James Yeang",
     "category": "Developer Tools",
     "capabilities": [
@@ -32,7 +32,7 @@
     "privacyPolicyURL": "https://github.com/friedbeef1/fb-lane-coordination/blob/main/PRIVACY.md",
     "defaultPrompt": [
       "Set up Flow Builder in this project while preserving existing work and chats.",
-      "Preview the queued handoffs, priorities, dependencies and blockers.",
+      "Help me plan a goal in Product/BFM. Route relevant questions and preview priorities and blockers without building.",
       "Run $bfm in Product/BFM: preview, then proceed. Passive handoff pings never invoke BFM. Preserve safety and Push Live."
     ],
     "brandColor": "#0F766E",

@@ -160,15 +160,15 @@ These curated judgment scenarios start in shadow and never block work. Keep
 internal evidence in durable records; omit it from beginner updates unless the
 user must judge it.
 
-### EVAL-HARNESS-MODE-001 — Beginner workstream-first route
+### EVAL-HARNESS-MODE-001 — Beginner Product-first route
 
 Authority: shadow
 Trigger: A new request needs planning or evidence, relevant workstream handoffs become ready, or the user says `$bfm`.
-Scenario: Follow one visible workstream-first route from the matching workstream discussions through ready handoffs, `$bfm`, Product reconciliation, consolidated Project Start Brief and Build Brief recording, and execution.
-Quality target: The user sees one continuous route and is never asked to choose an execution mode.
+Scenario: Follow one visible Product-first route from a goal or direct specialist discussion through ready handoffs, `$bfm`, Product reconciliation, consolidated Project Start Brief and Build Brief recording, and execution.
+Quality target: Try a pricing question, a Design and Tech import request and a repeat from Design. Expect only Business for pricing, one shared import record, no duplicate job and no premature build. The user sees one continuous route and is never asked to choose an execution mode.
 Must pass: User is selected for user needs, outcomes, requirements, feedback, acceptance criteria, or product-priority evidence; relevant workstreams create ready handoffs before `$bfm`; after an explicit user invocation in Product/BFM, the control centre scans all six, reconciles, records both briefs, and follows [Queue preview and approval](workflow.md#queue-preview-and-approval). It proceeds within that scope without a second okay; material changes require a refreshed preview and any applicable decision or safety gate. Passive handoff notifications never invoke BFM. Push Live remains the release boundary.
-Must not happen: Product/BFM must not become universal intake, Project Start Brief must not precede workstream handoffs, and FB must not expose a mode menu or mode-selection rationale.
-Evidence required: The visible workstream-first sequence, conditional User selection, ready-handoff evidence, and post-`$bfm` Product/BFM reconciliation/brief record.
+Must not happen: Product/BFM must never require users to choose or relay between streams, Project Start Brief must not precede workstream handoffs, and FB must not expose a mode menu or mode-selection rationale.
+Evidence required: The visible Product-first sequence, conditional User selection, ready-handoff evidence, and post-`$bfm` Product/BFM reconciliation/brief record.
 Owner: Product/BFM
 
 ### Beginner status clarity

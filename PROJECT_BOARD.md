@@ -13,6 +13,7 @@
 
 | ID | Status | Owner | Area | Scope | Affected Screens / Locks | Links & Deliverables |
 |---|---|---|---|---|---|---|
+| TASK-FB-PRODUCT-ENTRY | Staging QA | Product/BFM | Product as the default entry point | Route goals to relevant workstreams and retain direct specialist access | Workflow, skills, bootstrap, onboarding, docs and tests only | [Scope and checks](docs/handoffs/TASK-FB-PRODUCT-ENTRY.md) |
 | TASK-098 | Blocked | Product/BFM current task | Flow Builder `0.10.5-beta+codex.20261009115545` | GitHub published and installed; official submission In review | OpenAI review/approval — no remaining routine user approval | [Handoff](docs/handoffs/TASK-098.md); [QA](docs/qa/TASK-098.md) |
 | TASK-096 | Staging QA | Product/BFM, current task | PM-first prioritization and priority-change guidance | Explain recommended sequence, blockers, displacement and native-agent boundary; notification-only acknowledgment; explainer script | Source complete in isolated `codex/pm-priority-explainer`; no consumer locks | [Handoff](docs/handoffs/TASK-096.md); [QA](docs/qa/TASK-096.md); focused checks and one review passed; not installed or released |
 | TASK-095 | Staging QA | Product/BFM, current task | Passive Product intake signal; FB `0.10.3-beta+codex.20260928093237` candidate | Unshipped no-message policy amended by TASK-096: brief acknowledgment allowed, no automatic BFM cycle | No new consumer changes; historical adoption proof retained | [Handoff](docs/handoffs/TASK-095.md); [QA](docs/qa/TASK-095.md); amended consumer adoption not claimed; release waits for Push Live |
@@ -49,6 +50,19 @@
 | TASK-Q-20260713-SIDECHAT-PARENT | Done | FB-Product | Coordination | Define and distribute a parent-thread-only sidechat handoff rule for this project and the Codex FB-Lane plugin | `docs/sidechat-parent-thread-routing.md`, `AGENTS.md`, bundled FB-Lane coordination skills and docs | [Handoff](docs/handoffs/TASK-Q-20260713-SIDECHAT-PARENT.md); released in [PR #39](https://github.com/friedbeef1/fb-lane-coordination/pull/39) as `0.2.0-beta+codex.20260716052513` |
 
 ---
+
+### TASK-FB-PRODUCT-ENTRY - Start in Product/BFM
+
+* **Owner / Thread**: Product/BFM, maintainer request on 14 December 2026.
+* **Scope**: Routing guidance, sidebar prompts, CLI, setup, package, docs and regression checks.
+* **Goal Alignment Session**:
+    * **Objective**: Let people describe a goal once and keep direct specialist conversations optional.
+    * **Key Results**: Product handles planning before `$bfm`. Specialist chats stay available. Passive notices never launch implementation.
+    * **Definition of Done**: Verify fresh prompts, project guidance, mirrored files and the execution boundary.
+    * **Gate / Review Point**: Local default and GitHub review only. Public release requires Push Live.
+    * **Approval**: approved — maintainer requested the shared default and GitHub update.
+    * **Justification**: Choosing a specialist and repeating a request delays useful discussion.
+* **Links & Deliverables**: [Routing guide](docs/fb/start.md#start-in-productbfm) · [Checks](docs/handoffs/TASK-FB-PRODUCT-ENTRY.md).
 
 ### TASK-098 - Autonomous Flow Builder release
 

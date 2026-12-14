@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Product-first intake
+
+Describe your goal once in Product/BFM. Product routes the relevant questions
+and sequences the work. Direct specialist conversations remain available.
+Setup stays idle and only an explicit `$bfm` in Product starts implementation.
+
 ## 0.10.5-beta — 2026-10-09
 
 Build: `0.10.5-beta+codex.20261009115545`.

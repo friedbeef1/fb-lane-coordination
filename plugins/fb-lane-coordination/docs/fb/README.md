@@ -69,11 +69,11 @@ handoff, QA artifact, and Git history through the
 `AGENTS.md` is a navigator into this pack. Project rules and task-specific
 instructions take precedence when they are stricter.
 
-## Start with the matching workstream
+## Start in Product/BFM
 
-When planning or evidence is useful, start in whichever evidence-producing
-workstream matches the question: User, Business, Design, Tech, Discovery, or
-Bugs. Product/BFM is the control centre, not universal intake. Relevant workstreams
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
+
+Relevant workstreams
 create handoffs ready for Product intake. Ready means queued for Product
 review, not approval or execution. Only `$bfm` freezes that intake, makes
 Product disposition and sequence every candidate, records the consolidated

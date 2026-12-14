@@ -63,7 +63,7 @@ product decision, material scope, a sensitive gate, or **Push Live**.
 
 The canonical pack is [docs/fb](../../docs/fb/README.md):
 
-- [start](../../docs/fb/start.md) for workstream-first intake and `$bfm` reconciliation;
+- [start](../../docs/fb/start.md) for Product-first intake and `$bfm` reconciliation;
 - [workflow](../../docs/fb/workflow.md) for lanes, BFM, and source-of-truth roles;
 - [evidence](../../docs/fb/evidence.md) for Test This Now and Verification Handoff;
 - [guardrails](../../docs/fb/guardrails.md) for safety, sidechat routing, recovery, and Loop Learning.

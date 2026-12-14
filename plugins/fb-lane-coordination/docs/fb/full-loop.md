@@ -1,5 +1,7 @@
 # Full FB Graph Diagram
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. [How it works](start.md#start-in-productbfm).
+
 [Overview](../../README.md) · [Agile Teams](https://github.com/friedbeef1/fb-lane-coordination/blob/main/docs/fb-for-agile-teams.md) · [Why FB](../why-fb.md) · [Full Loop](full-loop.md)
 
 This is the complete operating view of FB's **Graph Engineering** system. The graph

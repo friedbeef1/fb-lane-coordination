@@ -47,7 +47,7 @@ rules live in [docs/fb/](docs/fb/README.md).
 
 FB has six evidence-producing workstreams—User, Business, Design, Tech,
 Discovery, and Bugs—plus one Product/BFM control centre and seven pinned
-repository-scoped Codex tasks. Start evidence work in the matching workstream.
+repository-scoped Codex tasks. Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
 Run `$bfm` only in Product/BFM. Pinning never starts work. Project-specific
 instructions and stricter safety rules always win.
 

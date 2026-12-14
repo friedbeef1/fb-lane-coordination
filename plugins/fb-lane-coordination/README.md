@@ -1,5 +1,7 @@
 # Flow Builder (FB) for Codex
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. [How it works](docs/fb/start.md#start-in-productbfm).
+
 Skills and local commands; no FB MCP server is required. See
 [local tools](docs/fb/local-tools.md) for runtime access and compatibility.
 The existing `$fb-setup` and `$bfm` workflow, project records, tasks and release

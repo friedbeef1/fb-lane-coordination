@@ -3,6 +3,10 @@
 Last Updated: 2026-08-05
 Lane: FB-Product/BFM
 
+## 14 December 2026 · Product as the default entry point
+
+[Routing result](../handoffs/TASK-FB-PRODUCT-ENTRY.md#productbfm-result) · Local onboarding and package checks passed. Direct specialist access remains available. Product owns release after approval.
+
 <!-- FB-LANE:WORKSTREAM-SUMMARY:START -->
 ## Current
 - **TASK-088** (In Progress) — Add one strict approval-bound receipt rebind for

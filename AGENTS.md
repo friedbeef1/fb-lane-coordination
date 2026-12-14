@@ -37,8 +37,7 @@ fallback when the packet is insufficient or contradictory.
 
 FB has six evidence-producing workstreams—User, Business, Design, Tech,
 Discovery, and Bugs—plus one Product/BFM control centre and seven pinned
-repository-scoped Codex tasks. Start planning or evidence in the matching
-workstream. Relevant workstreams create ready handoffs; after they are ready,
+repository-scoped Codex tasks. Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. Relevant workstreams create ready handoffs; after they are ready,
 `$bfm` in Product/BFM activates reconciliation and execution of approved scope.
 Pinning never starts work. Project-specific instructions and stricter safety
 rules always win.

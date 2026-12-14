@@ -5,8 +5,8 @@ This project uses the standard **FB coordination model** to enable safe concurre
 Start each session with `node tools/fb-lane.cjs status --context` for active
 work and locks. Open the full board only if that bounded packet is insufficient.
 
-Use the workstream-first contract in [docs/fb/start.md](../../docs/fb/start.md).
-Start in whichever workstream matches the question. After actionable handoffs
+Use the Product-first contract in [docs/fb/start.md](../../docs/fb/start.md).
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. After actionable handoffs
 are ready, `$bfm` activates Product reconciliation and execution of approved
 scope. BFM stops at **Ready to ship**; only **Push Live** authorizes release.
 

@@ -4,15 +4,52 @@ FB helps you decide what should happen next, what must happen first, and what
 should wait. You set business priorities; Product/BFM explains their delivery
 implications. Native Codex still plans technical work and implements it.
 
-Keep deep, ongoing discussions in the relevant chats. When their conclusions
-leave you asking “What was decided, what is blocked, and what should go first?”,
-capture actionable findings for Product/BFM to reconcile. A recommendation or
-notification alone is not permission to build. See [the problem-to-response map](../why-fb.md#before-and-after-without-fb-lanes--with-fb-lanes).
+## Start in Product/BFM
+
+Describe the outcome once. Product/BFM is the default entry point and owns
+routing, priorities, dependencies, verification and one combined answer.
+Direct specialist chats remain optional. You can keep exploring without
+creating a task. You never have to choose a workstream or relay a message.
+
+| What you say | What Product does |
+|---|---|
+| “Would a trial help?” | Discuss the trade-offs. Leave the queue alone while you explore. |
+| “Plan a trainer licence.” | Route terms and pricing to Business. Keep the other streams idle. |
+| “Let trainers import a lesson and preview it.” | Design covers the flow and error states. Tech checks file validation. Agree the file rules before wiring up the preview. |
+| “Design already has my mockup.” | Link the existing recommendation to the same goal and use it in the combined answer. |
+| “What would ship?” | Show a read-only preview with blockers and dependencies. |
+
+### How Product distributes a request
+
+1. Answer a question directly. When the user asks to capture or pursue an
+   outcome, find its existing job or amendment first. Record one indexed handoff per outcome with the original source and next owner.
+   Reuse the
+   same ID across contributing cards. Keep separate deliverables linked.
+2. Split only distinct questions. For each relevant stream record the question,
+   evidence needed, owner and dependencies. Use existing evidence first.
+   Product can gather evidence in this chat. Use verified project threads
+   only when specialist input is useful and messaging is authorised. Respect
+   parent-only side chats. If delivery cannot be verified, mark it pending
+   and continue safe work here. Never describe a recorded assignment as a
+   conversation, a running job or a completed investigation.
+3. Combine the findings, resolve routine trade-offs and propose the order.
+   Honour stated priorities. Ask only about material choices, missing
+   information or separate permissions. A direct specialist conversation
+   uses the same queue. **Send this to Product** is available there.
+   Requests already in Product need no forwarding step.
+4. Only an explicit user `$bfm` in Product/BFM starts implementation.
+   Reconcile all inputs, show the sequence, assign independent work and
+   verify the combined result. Return the outcome and remaining owner to
+   the user and the originating streams. Stop at **Ready to ship**.
+   Only **Push Live** authorises public release.
+
+On existing projects, keep the same chats, history and task bindings.
+Older setup prompts that wait for `$bfm` apply to implementation. Product
+can discuss and record requests immediately. Preserve project safety rules.
 
 Describe the objective or question. FB has six evidence-producing workstreams
 plus one Product/BFM control centre and seven pinned repository-scoped Codex
-tasks. Whenever planning or evidence would help, start in the matching
-workstream. Users do not choose an execution mode at intake.
+tasks. Start in Product/BFM by default. Users do not choose an execution mode at intake.
 
 ## The six evidence-producing workstreams
 
@@ -23,8 +60,8 @@ workstream. Users do not choose an execution mode at intake.
 - **Discovery:** unknowns, research, experiments, and decision-changing evidence.
 - **Bugs:** reproduction, severity, affected users, and regression evidence.
 
-Product/BFM is the control centre, not a seventh evidence-producing workstream
-or universal intake coordinator. Each relevant workstream uses the same
+Product/BFM is the control centre, not a seventh evidence-producing workstream.
+Each relevant workstream uses the same
 mini-loop: **Question → Investigate →
 Gather evidence → Recommend → Create a handoff ready for Product intake**. A
 ready handoff is a Product intake candidate, not approval or execution
@@ -47,7 +84,7 @@ so they remain visible in the sidebar; an existing unpinned task is pinned
 rather than duplicated. Pinning never starts work, approves scope, invokes
 `$bfm`, or authorizes release. New tasks start idle with their
 workstream question and do no investigation, source editing, or handoff work
-until the user asks them something.
+until a user request arrives. Product can then discuss and route it before `$bfm`.
 
 If Codex does not expose project/task creation tools—or cannot obtain a
 complete repository-scoped task list—FB says so and provides paste-ready
@@ -79,9 +116,9 @@ The visible workflow is **Goal → Split → only the relevant workstreams →
 Verify evidence → Merge findings → Implement → Verify candidate → One clear
 result**.
 
-1. **Goal:** describe the outcome in the workstream that best matches the question.
+1. **Goal:** describe the outcome once in Product/BFM or any specialist chat.
 2. **Split:** FB identifies only the relevant workstream questions. Unrelated workstreams remain idle.
-3. **Relevant workstreams:** investigate the questions that matter, in parallel when independent. Say **Send this to Product** when a recommendation is actionable and ready for Product intake. This saves its handoff and authorizes an exact-task notification. Product may acknowledge it, but does not start a BFM cycle. See [delivery states](workflow.md#product-handoff-delivery-states) for honest saved-only fallback.
+3. **Relevant workstreams:** investigate the questions that matter, in parallel when independent. In a direct specialist chat, say **Send this to Product** when a recommendation is actionable and ready for Product intake. This saves its handoff and authorizes an exact-task notification. Product may acknowledge it, but does not start a BFM cycle. See [delivery states](workflow.md#product-handoff-delivery-states) for honest saved-only fallback.
 4. **Verify evidence:** the user says `$bfm` in Product/BFM. Product freezes the intake and checks support, duplicates, contradictions, freshness, blockers, and acceptance criteria.
 5. **Merge findings:** Product must disposition every candidate before source execution, resolve dependencies and conflicts, and merge the included findings into one Project Start Brief and Build Brief. This is synthesis—not a Git merge.
 6. **Preview, then implement:** Product shows the [prioritized queue and short scaffold](workflow.md#queue-preview-and-approval). An explicit `$bfm` invokes the cycle; after the preview BFM proceeds within that scope without another okay. BFM then turns that plan into bounded execution slices and integrates their focused, passing results; no repeated per-slice approvals.

@@ -6,15 +6,12 @@ description: Use when concurrent Codex work needs board-aware FB lanes, locks, h
 # FB coordination
 
 Read [the FB harness](../../docs/fb/README.md), then the project board, handoff
-index, linked handoff, and relevant workstream card. Publicly, start in whichever
-workstream matches the question; FB selects any internal routing without asking
-the user to choose a mode.
+index, linked handoff, and relevant workstream card. Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
 
 The public model is six evidence-producing workstreams—User, Business, Design,
 Tech, Discovery, and Bugs—plus one Product/BFM control centre and seven pinned
 repository-scoped Codex tasks. Each relevant workstream runs a mini-loop and
-records a ready or blocked `docs/handoffs/<TASK-ID>.md`. Product/BFM is not
-universal intake. After ready handoffs, `$bfm` in Product/BFM activates
+records a ready or blocked `docs/handoffs/<TASK-ID>.md`. After ready handoffs, `$bfm` in Product/BFM activates
 reconciliation and approved execution. Pinning never starts work. Inactive
 workstreams receive `None
 relevant` only in a required six-workstream scan/report. BFM stops at **Ready to ship**. Only
