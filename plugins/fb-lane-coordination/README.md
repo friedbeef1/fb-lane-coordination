@@ -39,8 +39,8 @@ FB harness. **FB — Graph Engineering for Everyday People** is an open-source
 Codex plugin that turns scattered AI conversations into a living
 product-delivery graph. It has six evidence-producing workstreams plus one
 Product/BFM control centre and seven pinned repository-scoped Codex tasks. The
-GitHub package is **FB 0.10.6-beta**
-`0.10.6-beta+codex.20261214023903`.
+GitHub package is **FB 0.11.5-beta**
+`0.11.5-beta+codex.20261214120520`.
 
 The visible workflow is **Goal → Split → only the relevant workstreams →
 Verify evidence → Merge findings → Implement → Verify candidate → One clear

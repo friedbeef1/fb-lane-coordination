@@ -1,5 +1,7 @@
 # FB coordination navigator
 
+As work settles, Product/BFM [returns a dated result](docs/fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.

@@ -1,5 +1,10 @@
 # Generic agent control loop
 
+For default delivery sequencing, [the replacement workflow](workflow.md) controls:
+Product-selected scope and nonconflicting implementation, then ONE final QA/UAT
+window. Older detailed session/graph procedures below are compatibility/reference,
+not routine prerequisites or per-slice QA gates. Genuine safety requirements remain.
+
 FB can add a repository-local control loop to an approved Build Brief:
 
 `Understand → Route → Produce → Compare → QA → Diagnose/repair → Ready to ship`

@@ -43,11 +43,11 @@ Use **FB light** for narrow triggered work: read the board/locks, keep the task 
 - During isolated work, name the task, branch/worktree, lane, and locked files. At closeout, report whether the branch/worktree is clean, merged, stale, blocked, or intentionally dirty. If intentionally dirty, record exact files, owner, reason, next gate, and session-boundary action in `PROJECT_BOARD.md`. At the next session boundary, Product/BFM must continue that exact task, commit it, revert it, archive it into a handoff, or mark it `blocked`/`deferred` before starting new source work. If checks touched external services, also report test mode, created records/resources, cleanup evidence, or the pending cleanup gate.
 
 ### Sidechat-to-Main Prompt Handoff
-Sidechats are discussion and planning spaces by default. Use them to ask questions, compare options, review tradeoffs, produce recommendations, and generate a paste-ready handoff for their originating parent main thread. They do not own board updates, handoff files, source changes, commits, validation, or closeout; Product/BFM retains those execution and durable-record responsibilities.
+A sidechat sends a substantive handoff only to its originating parent main thread. See `docs/sidechat-parent-thread-routing.md`; a non-parent main treats it as ordinary user-provided context. If the parent is unreachable, preserve the source and report pending routing.
 
-Parent-thread routing is mandatory: read `docs/sidechat-parent-thread-routing.md` from the project root. Do not infer another destination from role, project, name, recency, or Product/BFM status. If the parent is unavailable, return the handoff to the user; a non-parent main treats it as ordinary user-provided context.
+The receiving lane owns [recording and verifying the handoff](docs/fb/records.md#record-a-side-chat-handoff) at intake. Product/BFM retains execution and closeout. Quick clarifications with no new outcome need no record.
 
-A sidechat prompt is not source of truth until Product/BFM records it in `PROJECT_BOARD.md`, the relevant handoff, or durable docs. Keep tiny questions lightweight: no new command, dashboard, `doctor` expansion, source behavior, or required ceremony is needed for a quick clarification.
+As work settles, Product/BFM [returns a dated result](docs/fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
 
 Sidechat output format: Decision summary, Scope, Out of scope, Recommended owner/lane, Files/docs likely affected, Acceptance criteria, Gates/risks, Exact instruction for Product/BFM.
 

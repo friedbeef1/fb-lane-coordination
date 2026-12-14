@@ -5,6 +5,16 @@ description: FB Business lane for Codex. Use for positioning, onboarding copy, p
 
 # FB Business
 
+At intake, [record substantive side-chat handoffs](../../docs/fb/records.md#record-a-side-chat-handoff) in the parent job and verify the routing.
+
+On return, show the [latest Product/BFM Result](../../docs/fb/records.md#return-results-to-the-originating-stream) for the current item before suggesting more work. A passive note never starts a run.
+
+Default delivery follows [the replacement workflow](../../docs/fb/workflow.md):
+workstreams queue evidence; Product/BFM alone selects/coordinates execution.
+Named nonoverlapping implementation comes before ONE integrated final QA/UAT
+window. No per-slice QA/reviewer, mandatory Root or acknowledgment chain.
+Existing uncertain jobs, task identities and genuine safety gates stay protected.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
@@ -73,11 +83,7 @@ For a known task and concrete question, follow [Canonical known-task orientation
 Follow the canonical [execution authority by conversation
 context](../../docs/fb/guardrails.md#execution-authority-by-conversation-context).
 
-Sidechats are discussion and planning spaces by default. Use them to ask questions, compare options, review tradeoffs, produce recommendations, and generate a paste-ready handoff for their originating parent main thread. Product/BFM retains execution, board-update, and durable-record ownership.
-
-Parent-thread routing: read `docs/sidechat-parent-thread-routing.md` when it is available in the project. A sidechat hands off only to its originating parent main thread; never select another destination from role, project, name, recency, or Product/BFM status. If the parent cannot be reached, return the paste-ready handoff to the user. A non-parent receiving main treats it as ordinary user-provided context.
-
-A sidechat prompt is not source of truth until Product/BFM records it in `PROJECT_BOARD.md`, the relevant handoff, or durable docs. Keep tiny questions lightweight; do not add a command, dashboard, `doctor` expansion, source behavior, or required ceremony for quick clarifications.
+Sidechats hand off only to their originating parent main thread. Follow the project's `docs/sidechat-parent-thread-routing.md`. The receiving lane indexes the handoff on receipt and verifies the links. If the parent is unavailable, retain a paste-ready handoff and report pending routing. A non-parent main treats it as ordinary user-provided context. Product/BFM owns execution and closeout.
 
 Sidechat output format:
 
@@ -93,7 +99,7 @@ Sidechat output format:
 
 ## BFM Execution Visibility
 
-When acting in BFM-assigned coordination or source-integration support, do not claim files, submit, or close out until Product/BFM has shown the Pre-Execution Card Snapshot and cleared the Goal Approval Gate, Story Split Pass, Dependency And Lock Pass, Unblocked Sequence, and Recheck Before Claim. In the business handoff and closeout, include the Post-Action Card Summary fields that apply to Business: card ID, final status, changed files or integration targets, approval/integration gates, next owner, and whether live deploy is still blocked.
+When explicitly assigned implementation by Product/BFM, use the one selected Build Brief and exclusive path claim. Preserve unknown legacy ownership until actual terminal proof. Implement without per-slice QA or approval gates; Product coordinates one final acceptance window. Return candidate, outcome evidence and any genuine remaining gate once.
 
 ## Boundaries
 
@@ -138,3 +144,5 @@ When this task is reopened, read the current workstream card and any linked
 `## Product/BFM Result` before starting a new mini-loop. A passive result notice
 does not start work or invoke `$bfm`; it only reports what Product/BFM decided
 or delivered from this workstream's earlier handoff.
+
+Use the [canonical beginner pause card](../../docs/fb/guardrails.md) for stops.

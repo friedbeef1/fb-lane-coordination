@@ -20,10 +20,11 @@ The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
 
-Default execution uses focused proof per slice, one whole-candidate review,
-and one final release checkpoint. Follow [Autonomous BFM](../../docs/fb/autonomy.md)
-for cumulative five-attempt Full recovery and routine continuation. Quick
-budgets, safety, locks and **Push Live** gates remain controlling.
+Default execution follows [the replacement workflow](../../docs/fb/workflow.md):
+queued evidence, Product-selected scope, nonconflicting implementation and ONE
+final QA/UAT/security/core-journey window. No per-slice QA or Root/ACK chain.
+Follow [Autonomous BFM](../../docs/fb/autonomy.md) for bounded real recovery;
+safety, locks and **Push Live** gates remain controlling.
 
 `$fb-setup` is the primary public invocation for this canonical setup workflow.
 Natural-language setup requests and the long-form skill invocation remain
@@ -281,7 +282,7 @@ and candidate-bound changelog verification pass. A Markdown handoff artifact or
 review transfer alone is not a request.
 Its generated Quick Records retain historical review fields for compatibility,
 but the default process does not create per-slice reviewer loops. Review the
-complete candidate once after focused slice proof.
+complete candidate once in the integrated final acceptance window.
 Projects may configure `hooks.focusedTest` and a
 `timeouts.focusedTestMinutes` value of at most 10 in `.fb-lane.json`; otherwise
 runtime Quick work uses bounded `npm test`.
@@ -290,7 +291,7 @@ outcome. During `$bfm`, split predictable work up front into the smallest useful
 dependency graph. Full BFM may coordinate many slices for hours and use parallel
 agents or subagents for independent, non-overlapping locks. Keep dependent,
 shared-file, sensitive, and unresolved-decision work sequential; verify each
-slice narrowly and reserve broad validation for the release checkpoint.
+candidate in one final integrated QA window, confirming only affected failed proof after repair.
 
 Use the shared [autonomy policy](../../docs/fb/autonomy.md)
 for generated project guidance. Setup preserves existing chats and active work.

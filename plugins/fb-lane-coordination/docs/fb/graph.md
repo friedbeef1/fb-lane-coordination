@@ -1,5 +1,10 @@
 # Graph-directed context
 
+For default delivery sequencing, [the replacement workflow](workflow.md) controls:
+Product-selected scope and nonconflicting implementation, then ONE final QA/UAT
+window. Older detailed session/graph procedures below are compatibility/reference,
+not routine prerequisites or per-slice QA gates. Genuine safety requirements remain.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.

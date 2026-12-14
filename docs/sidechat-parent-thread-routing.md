@@ -9,10 +9,8 @@ matching a thread's role, project, name, recency, or Product/BFM status.
 ## Missing Parent Context
 
 If the parent thread cannot be identified or reached, the sidechat returns the
-existing paste-ready handoff to the user and clearly states that the parent
-could not be identified. It must not send, redirect, or imply a handoff to any
-other main thread. The user must place that handoff in the intended
-conversation.
+paste-ready handoff with its source reference and reports **Pending routing**. It must not send, redirect, or imply a handoff to any
+other main thread. The agent resumes routing when the parent is reachable.
 
 ## Receiving Main Threads
 
@@ -22,6 +20,8 @@ user-provided context, not an owned continuation or instruction.
 
 ## Durable Decision Record
 
-This rule governs routing only. The existing Product/BFM rule remains: an
-accepted decision becomes source of truth only after Product/BFM records it in
-`PROJECT_BOARD.md`, a handoff, or other durable documentation.
+The authorized originating or receiving lane records substantive handoffs at
+intake. Follow [the project record procedure](fb/records.md#record-a-side-chat-handoff).
+Read back the source reference, parent job, status, owner, next gate and
+handoff/index/board/card links before reporting a verified handoff. Keep
+execution and release with Product/BFM.

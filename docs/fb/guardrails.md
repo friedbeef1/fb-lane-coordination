@@ -1,11 +1,17 @@
 # Safety, recovery, and learning
 
+For default delivery sequencing, [the replacement workflow](workflow.md) controls:
+Product-selected scope and nonconflicting implementation, then ONE final QA/UAT
+window. Older detailed session/graph procedures below are compatibility/reference,
+not routine prerequisites or per-slice QA gates. Genuine safety requirements remain.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
 
-Default execution uses focused proof per slice, one whole-candidate review,
-and one final release checkpoint. Product-directed Full BFM recovery follows
+Default execution implements selected scope before ONE integrated final
+QA/UAT/security/core-journey window. No per-slice QA or reviewer gates.
+Product-directed recovery follows
 [Autonomous BFM](autonomy.md): up to five distinct evidence-backed
 attempts per issue, with a cumulative ledger across slices and resumes.
 Quick slice budgets, safety, locks and **Push Live** gates remain controlling.
@@ -174,18 +180,14 @@ destructive-operation, lock-conflict, or physical-device gates. If fresh-task
 evidence shows this guidance repeatedly fails, Product may propose separate
 mechanical enforcement; this contract does not add runtime permission state.
 
-Sidechats are discussion/planning spaces. They hand off only to their
-originating parent main thread, never to a guessed destination. If the parent
-is unavailable, return the paste-ready handoff to the user. Product/BFM owns
-board updates, durable records, source changes, validation, and closeout. Use
-the project’s `docs/sidechat-parent-thread-routing.md` when available.
-
-A sidechat is not source of truth until Product/BFM records it on the board, in
-a relevant handoff, or in durable docs. Keep quick clarifications light: do not
-create a command, dashboard, doctor expansion, source behavior, or ceremony.
-For Product/BFM, hand over only a decision summary, scope/out-of-scope,
-recommended lane, likely files/docs, acceptance criteria, gates/risks, and an
-exact instruction.
+A sidechat sends substantive handoffs only to its originating parent. The
+authorized parent records the handoff and verifies the index, board and card
+using [the intake procedure](records.md#record-a-side-chat-handoff). If
+the parent is unreachable or persistence is unverified, report **Pending routing**
+with the source and missing step. A delivered message alone proves only delivery.
+Use the project’s `docs/sidechat-parent-thread-routing.md` when available.
+Product/BFM retains execution and release authority. Keep routine clarifications
+without a substantive outcome lightweight.
 
 When Git, reads, worktrees, or runners repeatedly stall or look implausible,
 run bounded workspace-health checks: documented free-space threshold (15 GiB by
@@ -308,9 +310,9 @@ one concrete correction. Never forward accumulated conversation history. If a
 concrete correction is unavailable, do not start the repair. No candidate
 change or no readiness improvement is a harness failure and stops that repair
 path rather than widening it.
-For multi-slice Full BFM, focused checks prove each slice, integration checks
-prove meaningful combinations, and broad validation waits for the release
-checkpoint. Parallel execution is an optimization derived from the dependency
+For multi-slice Full BFM, implement first and assess the integrated candidate in
+one final acceptance window; real repairs confirm affected failed proof only.
+Required release checks stay in that window. Parallel execution follows the dependency
 graph, never a reason to invent slices or accept overlapping locks.
 
 ## Loop Learning and small escalation
