@@ -1,5 +1,7 @@
 # Flow Builder (FB) for Codex
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. [How it works](docs/fb/start.md#start-in-productbfm).
+
 Skills and local commands; no FB MCP server is required. See
 [local tools](docs/fb/local-tools.md) for runtime access and compatibility.
 The existing `$fb-setup` and `$bfm` workflow, project records, tasks and release
@@ -37,8 +39,8 @@ FB harness. **FB — Graph Engineering for Everyday People** is an open-source
 Codex plugin that turns scattered AI conversations into a living
 product-delivery graph. It has six evidence-producing workstreams plus one
 Product/BFM control centre and seven pinned repository-scoped Codex tasks. The
-current release candidate is **FB 0.10.5-beta**
-`0.10.5-beta+codex.20261009115545`.
+GitHub package is **FB 0.10.6-beta**
+`0.10.6-beta+codex.20261214023903`.
 
 The visible workflow is **Goal → Split → only the relevant workstreams →
 Verify evidence → Merge findings → Implement → Verify candidate → One clear

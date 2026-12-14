@@ -1,5 +1,18 @@
 # Flow Builder (FB)
 
+**Start in Product/BFM.** Tell it what you want once. Product works out who
+can help, what depends on what and what to do first. Speak directly with
+a specialist whenever you like.
+
+> “Let trainers import a lesson and preview it.” Design works through the
+> screens and error states. Tech checks which files are safe to accept.
+> Product brings both answers back to you as one plan.
+
+[See how routing works](docs/fb/start.md#start-in-productbfm) · [Use FB](#use-fb)
+
+Discuss freely. Say `$bfm` in Product/BFM when you want implementation.
+**Push Live** stays a separate release decision.
+
 **Deep conversations. Coordinated delivery.**
 
 [View the 19-slide introduction](docs/media/slides/flow-builder-introduction.pdf) · [Presentation and sharing guide](docs/media/slides/README.md)
@@ -65,8 +78,8 @@ sequence.
 
 **Graph Engineering for Everyday People**
 
-Current Codex release candidate: **FB 0.10.5-beta**
-(`0.10.5-beta+codex.20261009115545`).
+GitHub package · **FB 0.10.6-beta**
+(`0.10.6-beta+codex.20261214023903`).
 
 **FB is an open-source Codex plugin that turns scattered AI conversations into
 a living product-delivery graph.** It has six evidence-producing workstreams
@@ -160,8 +173,8 @@ The everyday path is intentionally simple:
 
 FB chooses the relevant workstreams from the goal; it does not make all six
 participate. Each selected workstream investigates its distinct question. When
-its recommendation is actionable, the one common action is: **Send this to
-Product.** Product/BFM verifies the evidence, merges the findings into one plan,
+working directly in a specialist chat, you can say **Send this to
+Product.** After you invoke `$bfm`, Product/BFM verifies the evidence, merges the findings into one plan,
 and runs the approved implementation. It then records the outcome in each
 acted-on handoff, refreshes the originating workstream card, and returns one
 passive kickoff plus one passive result summary to each materially involved
@@ -189,10 +202,10 @@ Question → Investigate → Gather evidence → Recommend → Send this to Prod
 
 ```mermaid
 flowchart LR
-    G["1. Goal"] --> S["2. Split into relevant questions"]
+    G["1. Goal in Product/BFM"] --> S["2. Split into relevant questions"]
     S --> W["3. Relevant workstreams<br/>investigate in parallel"]
     W --> V["4. Verify evidence"]
-    V --> M["5. Merge findings<br/>into one Product plan"]
+    V --> M["5. Merge findings<br/>with $bfm in Product"]
     M --> I["6. Implement<br/>bounded slices"]
     I --> C["7. Verify candidate<br/>fresh integrated proof"]
     C --> R["8. One clear result<br/>Ready to ship"]
@@ -215,10 +228,7 @@ does not start automatically. When you continue it, Design investigates and
 can later create a separate Product-ready handoff; the queued artifact itself
 never enters `$bfm`.
 
-When actionable ready handoffs exist, say **Send this to Product.** Then the
-user says `$bfm` in Product/BFM. The
-control centre then
-freezes an intake snapshot, dispositions every candidate, reconciles and
+In a specialist chat, **Send this to Product** queues the recommendation. In Product, skip that step. When ready, say `$bfm` in Product/BFM. The control centre then freezes an intake snapshot, dispositions every candidate, reconciles and
 prioritizes the included work, and creates the Project Start Brief plus Build
 Brief, then shows a [prioritized queue preview](docs/fb/workflow.md#queue-preview-and-approval).
 An explicit `$bfm` shows the plan and proceeds within the requested scope without another okay. **Push Live** remains
@@ -267,8 +277,8 @@ codex plugin add fb-lane-coordination@fb-lane
 1. Open your project in Codex and invoke `$fb-setup`. It bootstraps FB and
    reconciles the seven pinned repository tasks without duplicating existing
    setup.
-2. Discuss your goal or question in the relevant workstream chats. This keeps different concerns clear without forcing every workstream to participate.
-3. When a discussion becomes actionable, say: `Send this to Product.` This preserves the recommendation and evidence outside the chat.
+2. Describe your goal once in Product/BFM. Product chooses the relevant workstreams.
+3. Product records the agreed outcome and links related recommendations. In a specialist chat you can also say `Send this to Product.`
 4. Say `$bfm` in Product/BFM. The control centre freezes the six-workstream intake, dispositions every candidate, reconciles conflicts, records one prioritized plan and Build Brief, and only then directs Codex implementation.
 5. FB runs automated checks and owns bounded repair. Review optional links only when useful.
 6. When FB reports **Ready to ship**, say **Push Live** to authorize merge and deployment.

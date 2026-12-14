@@ -5,12 +5,7 @@ description: Use when a new project needs the smallest practical introduction to
 
 # FB quickstart
 
-Start with [the FB harness](../../docs/fb/README.md) and [the workstream-first
-start contract](../../docs/fb/start.md). When planning or evidence
-is useful, start in whichever evidence-producing workstream matches the
-question: User, Business, Design, Tech, Discovery, or Bugs. Product/BFM is the
-control centre, not an evidence-producing workstream or universal intake
-coordinator. Relevant workstreams create ready handoffs; the user then says
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. Read [the FB harness](../../docs/fb/README.md) and [start guide](../../docs/fb/start.md). Relevant workstreams create ready handoffs; the user then says
 `$bfm` in Product/BFM, which activates reconciliation and execution of approved
 scope. Pinning never starts work.
 

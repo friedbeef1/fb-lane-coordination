@@ -1,5 +1,13 @@
 # Coordinate and execute
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
+
+[How to distribute a request](start.md#how-product-distributes-a-request)
+applies before execution. Record one indexed outcome, link contributing cards
+and distinguish unanswered questions from verified findings. Preserve direct
+specialist handoffs. Product-originated items need no self-notification.
+Routing, discussion and passive notices never trigger implementation.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
@@ -35,7 +43,7 @@ Board, receipts, identity hashes, and internal route names remain diagnostic
 and authoritative machinery. Show them when they explain a blocker, drift, or
 audit question; do not make them ordinary user choices or milestones.
 
-The public workstream-first and `$bfm` reconciliation contract lives in
+The public Product-first and `$bfm` reconciliation contract lives in
 [start.md](start.md). Internal execution classification is not a user choice.
 When the approved Build Brief opts into transformation routing, pairwise
 comparison, layered gates, or diagnosed configuration evolution, follow the

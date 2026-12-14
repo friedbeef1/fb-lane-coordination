@@ -10,6 +10,12 @@ CLI with an explicit target repository; preserve all existing authority gates.
 
 # FB task coordination
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
+Follow [Product intake](../../docs/fb/start.md#how-product-distributes-a-request).
+Reuse one indexed outcome and link the relevant cards. No self-forwarding.
+Discussion and routing can happen before `$bfm`. Only an explicit user
+`$bfm` in Product/BFM starts implementation. Setup and notices stay passive.
+
 Product/BFM follows [Queue preview and approval](../../docs/fb/workflow.md#queue-preview-and-approval):
 `$bfm` shows the complete queue and proceeds within the user-invoked scope. Do not treat ready status, delivery, or technical eligibility as
 execution approval. Push Live remains separate.
@@ -46,10 +52,10 @@ Use `node tools/fb-lane.cjs status` for state during ordinary health checks.
 
 ## Workstream and execution boundary
 
-Start planning or evidence in the matching evidence-producing workstream:
+Product draws on six evidence-producing workstreams:
 User, Business, Design, Tech, Discovery, or Bugs. User is for user needs,
 outcomes, requirements, feedback, acceptance criteria, and priority evidence;
-Product/BFM is the control centre, not universal intake. Each relevant
+Product/BFM is the control centre. Each relevant
 workstream runs its mini-loop and creates a
 blocked or ready handoff in `docs/handoffs/<TASK-ID>.md`. Ready means `ready for
 Product intake`: queued for Product review, **not approval or execution**.

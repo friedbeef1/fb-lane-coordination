@@ -1,5 +1,7 @@
 # Codex Setup
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. [How it works](fb/start.md#start-in-productbfm).
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
@@ -17,8 +19,8 @@ FB currently supports Codex only. Start with the
 [Codex platform guide](../platforms/codex/README.md); this page is for fallback
 setup paths when you are not installing through the plugin flow.
 
-The current release candidate is **FB 0.10.5-beta** build
-`0.10.5-beta+codex.20261009115545`.
+The GitHub package is **FB 0.10.6-beta** build
+`0.10.6-beta+codex.20261214023903`.
 
 ## Install or update from GitHub
 

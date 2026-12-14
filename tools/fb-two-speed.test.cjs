@@ -89,7 +89,7 @@ assert.strictEqual(verificationReuseDecision(['docs/README.md'], false).reuse, f
 
 const readHarness = page => fs.readFileSync(path.join(surfaceRoot, 'docs', 'fb', page), 'utf8');
 const overview = readHarness('README.md');
-assert.match(overview, /Start with the matching workstream/);
+assert.match(overview, /Start in Product\/BFM/);
 assert.match(overview, /risk and execution classification internal/);
 assert.match(overview, /user never chooses a mode/);
 assert.doesNotMatch(overview, /Normal Codex|Quick BFM|Full BFM|TASK-Q-/);

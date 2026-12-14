@@ -10,6 +10,11 @@ CLI with an explicit target repository; preserve all existing authority gates.
 
 # BFM
 
+Start in Product/BFM by default. [Route the goal once](../../docs/fb/start.md#how-product-distributes-a-request).
+Direct specialist chats remain optional. Planning can precede `$bfm`.
+Only an explicit user `$bfm` in Product/BFM starts implementation.
+Setup and notices stay passive.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.

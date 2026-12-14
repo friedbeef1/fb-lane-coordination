@@ -1114,7 +1114,10 @@ function renderIdleTaskPrompt(workstream, options = {}) {
       `Repository: ${repositoryName} (${repositoryPath})`,
       `Primary question: ${expectedWorkstream.question}`,
       '',
-      'Remain idle after acknowledging this setup until the user invokes `$bfm` in this task. Do not investigate, edit files, create a handoff, claim work, or start implementation before that invocation.',
+      'Remain idle after acknowledging this setup until a user request arrives. Do not investigate or edit on setup.',
+      'Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.',
+      'Discuss and record actionable requests before `$bfm`. Follow docs/fb/start.md. Reuse one indexed outcome and link the relevant cards. Never ask the user to forward a request already here.',
+      'Only an explicit user `$bfm` in this task starts implementation. A passive notice never invokes it.',
       'When invoked from the active canonical checkout, show the complete intake ledger for User, Business, Design, Tech, Discovery, Bugs, and this separate Product/BFM control centre; disposition, reconcile, and sequence the approved scope; direct execution and verification; stop at Ready to ship. Only Push Live authorizes release.',
     ].join('\n');
   }

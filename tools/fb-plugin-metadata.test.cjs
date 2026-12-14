@@ -10,7 +10,7 @@ function validate(candidate) {
   const read = file => fs.readFileSync(path.join(candidate,file),'utf8');
   const manifest = JSON.parse(read('.codex-plugin/plugin.json'));
   const legacy = JSON.parse(read('plugin.json'));
-  assert.match(manifest.version,/^0\.10\.5-beta\+codex\.\d{14}$/);
+  assert.match(manifest.version,/^0\.10\.6-beta\+codex\.\d{14}$/);
   assert.equal(legacy.version,manifest.version);
   assert.equal(manifest.name,'fb-lane-coordination');
   assert.equal(manifest.interface.displayName,'Flow Builder (FB)');
@@ -38,7 +38,7 @@ function validate(candidate) {
 }
 const version=validate(plugin);
 if(!packaged) {
-  for(const file of ['README.md','CHANGELOG.md','docs/setup.md','docs/versioning.md','platforms/codex/README.md','docs/handoffs/TASK-098.md','docs/qa/TASK-098.md'])
+  for(const file of ['README.md','CHANGELOG.md','docs/setup.md','docs/versioning.md','platforms/codex/README.md','docs/handoffs/TASK-FB-PRODUCT-ENTRY.md','docs/qa/TASK-FB-PRODUCT-ENTRY.md'])
     assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes(version),`${file} must name current exact build`);
   const marketplace=JSON.parse(fs.readFileSync(path.join(root,'.agents/plugins/marketplace.json')));
   assert.equal(marketplace.name,'fb-lane');

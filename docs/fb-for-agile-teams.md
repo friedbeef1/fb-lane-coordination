@@ -1,5 +1,7 @@
 # FB for Agile Teams
 
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. [How it works](fb/start.md#start-in-productbfm).
+
 [Overview](../README.md) · [Agile Teams](fb-for-agile-teams.md) · [Why FB](why-fb.md) · [Full Loop](fb/full-loop.md)
 
 For the short version, see [FB's workstream overview](../README.md#the-product-delivery-graph).

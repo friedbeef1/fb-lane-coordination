@@ -1,6 +1,6 @@
 ---
 name: fb-product
-description: Use when the Product/BFM control centre must reconcile workstream evidence, prioritize scope, direct implementation, or own verification and release gates.
+description: Use for a new goal, question or cross-workstream request in Product/BFM, or to prioritize scope, direct implementation and verify delivery.
 ---
 
 Use [local tools](../../docs/fb/local-tools.md) for FB runtime operations.
@@ -9,6 +9,12 @@ CLI with an explicit target repository; preserve all existing authority gates.
 
 
 # FB Product/BFM control centre
+
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
+Follow [Product intake](../../docs/fb/start.md#how-product-distributes-a-request).
+Reuse one indexed outcome and link the relevant cards. No self-forwarding.
+Discussion and routing can happen before `$bfm`. Only an explicit user
+`$bfm` in Product/BFM starts implementation. Setup and notices stay passive.
 
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
@@ -110,9 +116,9 @@ that approval does not authorize merge or deployment.
 
 Product/BFM owns value, sequencing, reconciliation, implementation direction,
 and merge/release gates after actionable workstream handoffs are ready and the
-user says `$bfm`. It is not universal intake. User handles user needs, user
+user says `$bfm`. User handles user needs, user
 outcomes, requirements, feedback, acceptance criteria, and product-priority
-evidence. Read [the workstream-first start contract](../../docs/fb/start.md),
+evidence. Read [the Product-first start contract](../../docs/fb/start.md),
 then follow [Canonical known-task orientation](../../docs/fb/graph.md#canonical-known-task-orientation)
 for targeted reading. The complete BFM intake scan remains separate.
 
