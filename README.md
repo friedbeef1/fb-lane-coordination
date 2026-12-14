@@ -78,8 +78,8 @@ sequence.
 
 **Graph Engineering for Everyday People**
 
-Current Codex release candidate: **FB 0.10.5-beta**
-(`0.10.5-beta+codex.20261009115545`).
+GitHub package · **FB 0.10.6-beta**
+(`0.10.6-beta+codex.20261214023903`).
 
 **FB is an open-source Codex plugin that turns scattered AI conversations into
 a living product-delivery graph.** It has six evidence-producing workstreams

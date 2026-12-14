@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased · Product-first intake
+## 0.10.6-beta — 2026-12-14
 
-Describe your goal once in Product/BFM. Product routes the relevant questions
-and sequences the work. Direct specialist conversations remain available.
-Setup stays idle and only an explicit `$bfm` in Product starts implementation.
+Build: `0.10.6-beta+codex.20261214023903`.
+
+**What changed:** Describe your goal once in Product/BFM. Product routes questions to the relevant workstreams and sequences the work.
+
+**Why it matters:** You can discuss pricing, design and implementation together without forwarding the same request between chats.
+
+**Compatibility:** Direct specialist conversations remain available. Setup stays idle. Implementation still requires an explicit `$bfm` in Product and release requires **Push Live**.
+
+**Installation or upgrade:** Follow the [GitHub setup guide](docs/setup.md#install-or-update-from-github). Open a fresh Codex task to load updated plugin skills. Keep existing project chats and history.
 
 ## 0.10.5-beta — 2026-10-09
 

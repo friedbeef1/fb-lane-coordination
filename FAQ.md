@@ -7,7 +7,7 @@ the outcome once. You can also start with any specialist. Product connects
 related findings and returns one answer. Discussion is separate from the
 `$bfm` command that starts implementation.
 
-This FAQ describes the current **FB 0.10.5-beta** model: six evidence-producing
+This FAQ describes the current **FB 0.10.6-beta** model: six evidence-producing
 workstreams plus one Product/BFM control centre and seven pinned
 repository-scoped Codex tasks.
 

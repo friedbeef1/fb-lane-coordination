@@ -2,15 +2,18 @@
 type: fb-lane-handoff
 task: TASK-FB-PRODUCT-ENTRY
 lane: fb-product
-status: staging_qa
+status: implemented
+approval: approved
+record_model: normalized-v1
 ---
 
 # Product as the default entry point
 
-14 December 2026 · Maintainer request in Sales Practice Studio Product/BFM. One conversation for each goal. Product distributes the work, preserves specialist access and sequences delivery. Cover existing projects, the plugin and fresh setup. No application change, public merge or deployment.
+14 December 2026 · Maintainer request in Sales Practice Studio Product/BFM. One conversation for each goal. Product distributes the work, preserves specialist access and sequences delivery. Cover existing projects, the plugin and fresh setup. The initial review excluded publication. The subsequent release decision below covers the GitHub default.
 
 ## Goal Alignment Session
 
+Product Goal: Let a user start with a single conversation and keep specialists accessible.
 Lane OKR Fit: aligned with simpler intake and clear execution authority.
 Mini-loop Evidence: the old Product setup prompt prevented direct intake until an execution command.
 Evidence Against Product OKR: automatic fan-out would waste effort and make exploratory discussion feel like approval.
@@ -21,4 +24,24 @@ Evidence Against Product OKR: automatic fan-out would waste effort and make expl
 
 - Verified the new Product prompt and six idle specialist prompts in root and package. The old prompt failed the new pre-execution intake check. Onboarding, package sync and metadata tests passed 97/97. The positioning check passed with the updated diagram.
 - A fresh bootstrap must show the default route and keep implementation gated. Run `node tools/fb-lane.validate.cjs` from a clean checkout and `node --test tools/fb-onboarding.test.cjs plugins/fb-lane-coordination/tools/fb-onboarding.test.cjs` to reproduce.
-- Review candidate only. No automatic dispatch service, project chat recreation, public merge, marketplace submission or deployment. Next owner is Product for release after explicit authorization.
+
+## Approved Decision
+
+On 14 December 2026 the maintainer explicitly requested Push Live for Flow Builder and the merge of [PR #79](https://github.com/friedbeef1/fb-lane-coordination/pull/79).
+
+## Build Brief
+
+Approved scope: Publish the reviewed routing behaviour as GitHub package `0.10.6-beta+codex.20261214023903`, including its documentation and release metadata.
+Changelog expectation: required.
+Release boundary: GitHub main and the repository-backed marketplace. Preserve local development builds, existing users’ projects and separate directory submissions.
+
+## Task Receipt
+
+Approved brief and decisions: Publish the Product-first workflow in PR #79.
+Confirmed assumptions and approved scope changes: Increment the public patch build so existing 0.10.5 users can upgrade. Keep unrelated local work separate.
+Branch, source commits, and changed surfaces: codex/product-first-intake-141226 from 70475a3. The feature is 9ae7455. Additional changes cover release records, build identifiers and metadata checks.
+Checks, failures, recovery, and results: The feature passed readiness and onboarding. The initial release check caught missing release records, now included.
+Review state, direct links, limits, and external gates: [QA evidence](../qa/TASK-FB-PRODUCT-ENTRY.md) distinguishes GitHub installation from directory review.
+Repository state: Isolated release branch based on the verified GitHub default branch.
+Remaining owner and action: Product verifies the exact committed package and merges only after release checks pass.
+Changelog: updated — [Changelog](../../CHANGELOG.md#0106-beta--2026-12-14).
