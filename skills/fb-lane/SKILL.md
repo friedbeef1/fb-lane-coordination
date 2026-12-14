@@ -5,6 +5,12 @@ description: Use when concurrent Codex work needs board-aware FB lanes, locks, h
 
 # FB coordination
 
+Default delivery follows [the replacement workflow](../../docs/fb/workflow.md):
+workstreams queue evidence; Product/BFM alone selects/coordinates execution.
+Named nonoverlapping implementation comes before ONE integrated final QA/UAT
+window. No per-slice QA/reviewer, mandatory Root or acknowledgment chain.
+Existing uncertain jobs, task identities and genuine safety gates stay protected.
+
 Read [the FB harness](../../docs/fb/README.md), then the project board, handoff
 index, linked handoff, and relevant workstream card. Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
 

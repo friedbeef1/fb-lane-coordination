@@ -72,11 +72,11 @@ Evidence Against Product OKR: <evidence that weakens or blocks the approved Prod
 ```
 
 ### Sidechat-to-Main Prompt Handoff
-Sidechats are discussion and planning spaces by default. Use them to ask questions, compare options, review tradeoffs, produce recommendations, and generate a paste-ready handoff for their originating parent main thread. They do not own board updates, handoff files, source changes, commits, validation, or closeout; Product/BFM retains those execution and durable-record responsibilities.
+A sidechat sends a substantive handoff only to its originating parent main thread. See `docs/sidechat-parent-thread-routing.md`; a non-parent main treats it as ordinary user-provided context. If the parent is unreachable, preserve the source and report pending routing.
 
-Parent-thread routing is mandatory: read `docs/sidechat-parent-thread-routing.md`. Do not infer another destination from role, project, name, recency, or Product/BFM status. If the parent is unavailable, return the handoff to the user; a non-parent main treats it as ordinary user-provided context.
+The receiving lane owns [recording and verifying the handoff](docs/fb/records.md#record-a-side-chat-handoff) at intake. Product/BFM retains execution and closeout. Quick clarifications with no new outcome need no record.
 
-A sidechat prompt is not source of truth until Product/BFM records it in `PROJECT_BOARD.md`, the relevant handoff, or durable docs. Keep tiny questions lightweight: no new command, dashboard, `doctor` expansion, source behavior, or required ceremony is needed for a quick clarification.
+As work settles, Product/BFM [returns a dated result](docs/fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
 
 When a sidechat prepares work for Product/BFM, use this output shape:
 

@@ -95,18 +95,11 @@ assert.match(overview, /user never chooses a mode/);
 assert.doesNotMatch(overview, /Normal Codex|Quick BFM|Full BFM|TASK-Q-/);
 
 const workflow = readHarness('workflow.md');
-for (const mode of ['Quick BFM', 'Full BFM']) assert.match(workflow, new RegExp(mode));
-assert.match(workflow, /Agents classify clear isolated low-risk work/);
-assert.match(workflow, /exactly one committed[\s\S]*`docs\/handoffs\/TASK-Q-\*\.md` Quick Record/);
-assert.match(workflow, /ambiguous or material-risk work internally/);
-assert.match(workflow, /Sensitive[\s\S]*Full-BFM safety\/release gates/);
-assert.match(workflow, /Quick BFM/);
-assert.match(workflow, /ambiguity/i);
-assert.match(workflow, /<primary>\/\.worktrees\//);
-for (const contract of ['5 minutes', '15 minutes', 'two total agent\\s+iterations', 'three total agent\\s+iterations', 'one consolidated behavioral', 'focused proof per slice', 'one whole-candidate review', 'one final\\s+release checkpoint', 'hooks\\.focusedTest', '10 minutes', 'no implementation subagent', 'current brief', 'candidate\/diff', 'specific feedback', 'required evidence']) assert.match(workflow, new RegExp(contract, 'i'));
-assert.doesNotMatch(workflow, /runtime(?:\/test| and test)[\s\S]{0,80}(?:exactly one|one) reviewer/i);
-for (const contract of ['per execution slice', 'dependency graph', 'independent[\\s\\S]{0,100}slices[\\s\\S]{0,100}parallel', 'dependent[\\s\\S]{0,80}sequential', 'shared-file[\\s\\S]{0,80}sequential', 'res(?:plit|lice)', 'integration or\\s+release checkpoint']) assert.match(workflow, new RegExp(contract, 'i'));
-assert.match(workflow, /at most one full validator/);
+// The legacy Quick Record runtime remains tested above. New deliveries use
+// the coordinator and one integrated acceptance window across all writers.
+for (const rule of [/exclusive/i, /ONE integrated end-of-candidate/i,
+  /No per-slice QA\/tests/i, /actual terminal\/cancellation proof/i,
+  /Only explicit \*\*Push Live\*\*/, /fresh delta repair packet/i]) assert.match(workflow, rule);
 
 const sessions = readHarness('sessions.md');
 for (const contract of ['Efficiency Receipt', 'without requiring\\s+a board row', 'transcripts', 'unavailable']) assert.match(sessions, new RegExp(contract, 'i'));

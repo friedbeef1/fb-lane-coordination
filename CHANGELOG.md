@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.5-beta — 2026-12-14
+
+Build: `0.11.5-beta+codex.20261214120520`.
+
+**What changed:** GitHub main is the single release source. This combines Product-first intake with the delivery coordinator, checkout recovery, complete handoff previews, one integrated verification pass and verified results in originating streams.
+
+**Why it matters:** Public and maintainer installations can now use the same reviewed files. A read-only check catches stale or locally changed installations even when version labels match.
+
+**Compatibility:** Upgrade from public 0.10.6 or local 0.11.4. Existing projects and chat bindings stay in place. Only explicit `$bfm` starts implementation and **Push Live** remains separate.
+
+**Installation or upgrade:** Follow [GitHub installation and verification](docs/setup.md#keep-flow-builder-in-sync-with-github), then open a new Codex task.
+
 ## 0.10.6-beta — 2026-12-14
 
 Build: `0.10.6-beta+codex.20261214023903`. [Published through PR #79](https://github.com/friedbeef1/fb-lane-coordination/pull/79) · [Verified upgrade](docs/qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification).

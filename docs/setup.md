@@ -19,8 +19,8 @@ FB currently supports Codex only. Start with the
 [Codex platform guide](../platforms/codex/README.md); this page is for fallback
 setup paths when you are not installing through the plugin flow.
 
-The GitHub package is **FB 0.10.6-beta** build
-`0.10.6-beta+codex.20261214023903`.
+The GitHub package is **FB 0.11.5-beta** build
+`0.11.5-beta+codex.20261214120520`.
 
 ## Install or update from GitHub
 
@@ -193,21 +193,33 @@ is local or Git, uses the matching refresh route, reinstalls the exact build,
 and verifies installed skills, local-command runtime and manifest. It then
 requires a new Codex task so the replacement plugin is loaded.
 
-If the automated release route is unavailable, first inspect the configured
-marketplace source rather than assuming it is Git-backed. After the plugin
-source has been updated and merged, this is the ordinary Git-marketplace
-fallback:
+## Keep Flow Builder in sync with GitHub
+
+The default distribution follows the reviewed package on GitHub `main`.
+For a first install or an authorised switch from a local marketplace, register
+the repository once. This preserves project files and conversations.
+
+```bash
+codex plugin marketplace add https://github.com/friedbeef1/fb-lane-coordination.git
+```
+
+After each authorised release, refresh the marketplace and install the published package.
 
 ```bash
 codex plugin marketplace upgrade fb-lane
 codex plugin add fb-lane-coordination@fb-lane
 ```
 
-Verify the active install:
+From a current checkout of this repository, verify the active installation.
 
 ```bash
-codex plugin list | rg "fb-lane-coordination"
+node tools/fb-github-sync.cjs
 ```
+
+This read-only command checks the remote main commit, marketplace source,
+enabled version and every installed package file. A failed check means the
+release still needs reconciliation. Open a new Codex task after upgrading.
+This is a release step, with no background updater.
 
 Codex may leave older cache folders under `~/.codex/plugins/cache/`. They are
 not the active install unless `codex plugin list` points at that version. Start a

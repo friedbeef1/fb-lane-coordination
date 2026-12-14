@@ -180,6 +180,32 @@ function configureVerifiedControlPlane(root, former = '') {
   writeVerifiedOnboardingReceipt(root);
 }
 
+test('minimal delivery runs a real local handoff lifecycle without graph/session or task dispatch', () => {
+  const root = makeFixture([{ task: 'USER-READY', role: 'User', lane: 'fb-user', file: 'user-ready.md' }]);
+  try {
+    initGitFixture(root); configureVerifiedControlPlane(root);
+    const { executeLocalOperation } = require('./fb-lane.cjs');
+    const run = event => executeLocalOperation('fb_delivery_coordinate', { workspacePath: root, event }).structuredContent;
+    assert.equal(run({ type: 'preview' }).queue.length, 1);
+    assert.equal(fs.existsSync(path.join(root, '.git/fb-delivery-v2.json')), false);
+    assert.throws(() => run({ type: 'select', actor: 'sidebar-1', intent: '$bfm' }), /Product/);
+    assert.deepEqual(run({ type: 'select', actor: 'sidebar-0', intent: '$bfm', invocationRef: 'fixture-human-turn', briefRef: 'docs/handoffs/user-ready.md',
+      dispositions: { 'USER-READY': 'Include now' }, slices: [{ task: 'USER-READY', owner: 'local-worker', paths: ['result.txt'] }] }).selected, ['USER-READY']);
+    // A late ordinary handoff must not require reopening the selected plan.
+    fs.writeFileSync(path.join(root,'docs/handoffs/late.md'),handoff({task:'USER-LATE',lane:'fb-user'}));
+    fs.appendFileSync(path.join(root,'PROJECT_BOARD.md'),'| USER-LATE | Ready | FB-User | Test | Later | None | [Handoff](docs/handoffs/late.md) |\n');
+    fs.appendFileSync(path.join(root,'docs/handoffs/index.md'),'| USER-LATE | User | Ready | [late](late.md) |\n');
+    fs.appendFileSync(path.join(root,'docs/workstreams/fb-user.md'),'\nUSER-LATE\n');
+    assert.equal(run({ type: 'reserve', actor: 'sidebar-0', task: 'USER-READY' }).status, 'assigned');
+    const result = spawnSync(process.execPath, ['-e', "require('fs').writeFileSync('result.txt','verified local result\\n')"], { cwd: root, encoding: 'utf8', timeout: 5000 });
+    assert.equal(result.status, 0);
+    run({ type: 'start', actor: 'sidebar-0', task: 'USER-READY', jobRef: `local-child-${result.pid}`, evidenceRef: 'actual-spawnSync-result' });
+    const done = run({ type: 'finish', actor: 'sidebar-0', task: 'USER-READY', candidateRef: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'result.txt'))).digest('hex'), evidenceRef: 'actual-result.txt-readback', terminalRef: 'actual-child-exit-0' });
+    assert.equal(done.status, 'completed');assert.equal(done.holding, false);
+    assert.equal(fs.readFileSync(path.join(root, 'result.txt'), 'utf8'), 'verified local result\n');
+  } finally { remove(root); }
+});
+
 test('canonical scan keeps User as an evidence workstream and selects Ready-to-ship handoffs', () => {
   const candidates = [
     { task: 'USER-READY', role: 'User', lane: 'fb-user', file: 'user-ready.md' },
@@ -1323,5 +1349,54 @@ test('onboarding evidence and blocked-only roles remain visible at the execution
     assert.match(renderBfmIntakeLedger(ledger), /Bugs: 0 ready, 1 blocked.*docs\/handoffs\/blocked\.md/);
   } finally {
     remove(blockedRoot);
+  }
+});
+
+test('shared preview inventories aliased, waiting, deferred and amended handoffs without selecting them', () => {
+  const root = makeFixture([{task:'USER-INTRO', role:'User', lane:'fb-user', file:'intro.md'}]);
+  try {
+    initGitFixture(root);
+    configureVerifiedControlPlane(root);
+    const docs = path.join(root, 'docs/handoffs');
+    const intro = path.join(docs, 'intro.md');
+    fs.writeFileSync(intro, fs.readFileSync(intro, 'utf8').replace('task:', 'task_id:').replace('lane: fb-user', 'from_workstream: User'));
+    fs.writeFileSync(path.join(docs, 'camera.md'), handoff({task:'TECH-CAMERA', lane:'fb-tech', status:'blocked'}) + '\n## Microphone amendment\n');
+    fs.writeFileSync(path.join(docs, 'later.md'), handoff({task:'DESIGN-LATER', lane:'fb-design', status:'deferred'}));
+    fs.appendFileSync(path.join(root, 'docs/workstreams/fb-tech.md'), '\n[Fix microphone](../handoffs/camera.md#microphone-amendment)\n');
+    const preview = () => require('./fb-lane.cjs').executeLocalOperation('fb_delivery_coordinate', {workspacePath:root,event:{type:'preview'}}).structuredContent;
+    const result = preview();
+    assert.deepEqual(result.queue.map(item => item.task), ['USER-INTRO']);
+    assert.equal(result.executes, false);
+    assert.equal(result.coverage.cards.length, 7);
+    assert.match(result.roles.find(row => row.role === 'Design').summary, /Other handoff records/);
+    assert.ok(result.coverage.cards.find(card => card.role === 'Tech').references.includes('../handoffs/camera.md#microphone-amendment'));
+    assert.ok(result.coverage.handoffs.some(item => item.task === 'DESIGN-LATER' && item.status === 'deferred'));
+    assert.ok(result.coverage.handoffs.find(item => item.task === 'TECH-CAMERA').amendments.includes('Microphone amendment'));
+    fs.appendFileSync(path.join(docs, 'index.md'), '\n[External handoff](missing.md#follow-up)\n');
+    fs.writeFileSync(intro, fs.readFileSync(intro, 'utf8').replace('status: ready', 'status: done'));
+    assert.deepEqual(preview().coverage.unresolved, [{from:'docs/handoffs/index.md',target:'missing.md#follow-up'}]);
+    assert.equal(preview().empty, false);
+    assert.equal(fs.existsSync(path.join(root, '.git/fb-delivery-v2.json')), false);
+    fs.writeFileSync(intro, fs.readFileSync(intro, 'utf8').replace('task_id:', 'task: USER-WRONG\ntask_id:'));
+    assert.throws(preview, /Conflicting handoff metadata/);
+  } finally { remove(root); }
+});
+
+test('a new Ready handoff committed only in a sparse linked worktree prevents a complete preview', () => {
+  const root = makeFixture();
+  const linked = root + '-sparse';
+  try {
+    initGitFixture(root);
+    configureVerifiedControlPlane(root);
+    git(root, ['worktree', 'add', '-b', 'sparse-test', linked]);
+    fs.writeFileSync(path.join(linked, 'docs/handoffs/new.md'), handoff({task:'TECH-NEW', lane:'fb-tech'}));
+    git(linked, ['add', 'docs/handoffs/new.md']);
+    git(linked, ['commit', '-m', 'new handoff']);
+    git(linked, ['sparse-checkout', 'set', 'docs/workstreams']);
+    assert.equal(fs.existsSync(path.join(linked, 'docs/handoffs/new.md')), false);
+    assert.throws(() => freezeBfmIntake(root, {planningOnly:true}), /READINESS_FALSE_NEGATIVE:.*new\.md/);
+  } finally {
+    remove(linked);
+    remove(root);
   }
 });

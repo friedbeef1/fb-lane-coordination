@@ -14,6 +14,39 @@ const attempt = (number, overrides = {}) => ({
   outcome: 'failed', ...overrides,
 });
 
+const guidanceRoot = path.resolve(__dirname, '..');
+const evidenceGuidance = () => fs.readFileSync(path.join(guidanceRoot, 'docs/fb/evidence.md'), 'utf8');
+const deliveryCases = [
+  ['copy-only changes use relevant proof', /copy-only[\s\S]*content\/link\/layout[\s\S]*unrelated full/],
+  ['storage changes retain data-preservation checks', /storage admission[\s\S]*boundar[\s\S]*data-preservation/],
+  ['credible disclosure risk stays blocking', /credible media-disclosure[\s\S]*entrypoint-to-sink[\s\S]*unresolved material risk/],
+  ['save crashes and data loss block', /reproduced save crash[\s\S]*blocker[\s\S]*regression/],
+  ['test analytics do not automatically block a safe trial', /TEST-only analytics[\s\S]*nonblocking[\s\S]*consent/],
+  ['test portability is not an app crash', /\/tmp[\s\S]*test portability[\s\S]*installed-app crash/],
+  ['delivery failure leaves tests unrun', /build chat[\s\S]*execution gate[\s\S]*tests unrun/],
+  ['candidate deltas invalidate affected proof only', /candidate changes[\s\S]*affected proof only[\s\S]*unaffected/],
+  ['sufficient evidence stops the loop', /scoped checks[\s\S]*final checkpoint[\s\S]*stop the loop[\s\S]*Push Live/],
+];
+for (const [name, rule] of deliveryCases) {
+  test(`security-first delivery: ${name}`, () => {
+    const policy = evidenceGuidance().split('<!-- fb-security-first-delivery-start -->')[1]?.split('<!-- fb-security-first-delivery-end -->')[0];
+    assert.ok(policy, 'canonical security-first policy must have one managed section');
+    assert.equal(new RegExp(rule.source, 'i').test(policy), true, name);
+  });
+}
+
+test('delivery policy is discoverable and preserves stricter rules and authority', () => {
+  const policy = evidenceGuidance();
+  assert.match(policy, /stricter project rules/);
+  assert.match(policy, /missing verification is unknown/i);
+  assert.match(policy, /specialists retain/);
+  for (const file of ['skills/bfm/SKILL.md', 'skills/fb-product/SKILL.md', 'tools/fb-lane.cjs']) {
+    assert.match(fs.readFileSync(path.join(guidanceRoot, file), 'utf8'), /evidence\.md#security-first-risk-proportionate-delivery/);
+  }
+  assert.equal(policy.split('<!-- fb-security-first-delivery-start -->').length, 2);
+  assert.equal(policy.split('<!-- fb-security-first-delivery-end -->').length, 2);
+});
+
 test('five distinct failed recoveries stop and a sixth is not recorded', () => {
   assert.equal(typeof evaluateBfmRecovery, 'function');
   let state;
@@ -76,11 +109,15 @@ test('fresh and repeated bootstrap delivers autonomy guidance without replacing 
     const cli = path.join(__dirname, 'fb-lane.cjs');
     execFileSync(process.execPath, [cli, 'bootstrap'], { cwd: root, stdio: 'pipe' });
     const rule = fs.readFileSync(path.join(root, 'docs/fb/autonomy.md'), 'utf8');
+    const delivery = fs.readFileSync(path.join(root, 'docs/fb/evidence.md'), 'utf8');
+    assert.match(delivery, /Security-first, risk-proportionate delivery/);
+    assert.match(fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8'), /evidence\.md#security-first-risk-proportionate-delivery/);
     assert.match(rule, /five unsuccessful attempts/);
     assert.match(fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8'), /docs\/fb\/autonomy\.md/);
     fs.writeFileSync(path.join(root, 'project-note.md'), 'Project-owned work stays intact.');
     execFileSync(process.execPath, [cli, 'bootstrap'], { cwd: root, stdio: 'pipe' });
     assert.equal(fs.readFileSync(path.join(root, 'project-note.md'), 'utf8'), 'Project-owned work stays intact.');
     assert.equal(fs.readFileSync(path.join(root, 'docs/fb/autonomy.md'), 'utf8'), rule);
+    assert.equal(fs.readFileSync(path.join(root, 'docs/fb/evidence.md'), 'utf8'), delivery);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });

@@ -13,6 +13,7 @@
 
 | ID | Status | Owner | Area | Scope | Affected Screens / Locks | Links & Deliverables |
 |---|---|---|---|---|---|---|
+| TASK-FB-UNIFIED | In Progress | Product/BFM | Unified distribution | Publish 0.11.5 from GitHub main and verify both upgrade paths | Release package, CLI, tests, skills, workflow and release records | [Handoff](docs/handoffs/TASK-FB-UNIFIED.md) · [QA](docs/qa/TASK-FB-UNIFIED.md) |
 | TASK-FB-PRODUCT-ENTRY | Done | Product/BFM | Product as the default entry point | Route goals to relevant workstreams and retain direct specialist access | No locks · GitHub 0.10.6-beta published via [PR #79](https://github.com/friedbeef1/fb-lane-coordination/pull/79) | [Handoff](docs/handoffs/TASK-FB-PRODUCT-ENTRY.md) · [QA](docs/qa/TASK-FB-PRODUCT-ENTRY.md) |
 | TASK-098 | Blocked | Product/BFM current task | Flow Builder `0.10.5-beta+codex.20261009115545` | GitHub published and installed; official submission In review | OpenAI review/approval — no remaining routine user approval | [Handoff](docs/handoffs/TASK-098.md); [QA](docs/qa/TASK-098.md) |
 | TASK-096 | Staging QA | Product/BFM, current task | PM-first prioritization and priority-change guidance | Explain recommended sequence, blockers, displacement and native-agent boundary; notification-only acknowledgment; explainer script | Source complete in isolated `codex/pm-priority-explainer`; no consumer locks | [Handoff](docs/handoffs/TASK-096.md); [QA](docs/qa/TASK-096.md); focused checks and one review passed; not installed or released |
@@ -50,6 +51,19 @@
 | TASK-Q-20260713-SIDECHAT-PARENT | Done | FB-Product | Coordination | Define and distribute a parent-thread-only sidechat handoff rule for this project and the Codex FB-Lane plugin | `docs/sidechat-parent-thread-routing.md`, `AGENTS.md`, bundled FB-Lane coordination skills and docs | [Handoff](docs/handoffs/TASK-Q-20260713-SIDECHAT-PARENT.md); released in [PR #39](https://github.com/friedbeef1/fb-lane-coordination/pull/39) as `0.2.0-beta+codex.20260716052513` |
 
 ---
+
+### TASK-FB-UNIFIED - One GitHub release source
+
+* **Owner / Thread**: Flow Builder Product, 14 December 2026.
+* **Scope**: Reusable coordination, setup and delivery rules, upgrade verification, package and release records.
+* **Goal Alignment Session**:
+    * **Objective**: Keep public and maintainer installs on the same verified GitHub package.
+    * **Key Results**: Preserve Product intake, deliver the coordination tools, verify both upgrade paths and compare installed files.
+    * **Definition of Done**: The approved GitHub build installs from main with matching version and contents.
+    * **Gate / Review Point**: Check the package and both migrations before publishing. Verify the Git source before switching the maintainer installation.
+    * **Approval**: approved — maintainer explicitly authorised Push Live for 0.11.5 and migration to GitHub.
+    * **Justification**: Separate local and Git release lines had diverged.
+* **Links & Deliverables**: [Handoff](docs/handoffs/TASK-FB-UNIFIED.md) · [QA](docs/qa/TASK-FB-UNIFIED.md).
 
 ### TASK-FB-PRODUCT-ENTRY - Start in Product/BFM
 

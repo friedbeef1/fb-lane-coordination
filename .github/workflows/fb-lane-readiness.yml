@@ -25,3 +25,6 @@ jobs:
 
       - name: Validate FB-Lane readiness
         run: node tools/fb-lane.validate.cjs
+
+      - name: Verify unified delivery and package metadata
+        run: node --test tools/fb-github-sync.test.cjs tools/fb-coordination.test.cjs tools/fb-coordination-guidance.test.cjs tools/fb-plugin-metadata.test.cjs

@@ -37,6 +37,25 @@ archived. Archive files remain durable history; this changes the default read
 path, not the source of truth. Each file write is atomic, and the two-file
 archive transition is safe to retry after interruption.
 
+## Record a side-chat handoff
+
+When a side chat or supplied external handoff changes a decision, scope, evidence, status or next action, the originating workstream's authorized writer records it at intake. If the side chat cannot write project records, it sends the outcome and its source reference to its exact parent. A side chat with explicit project-record write authority can complete the same steps directly; otherwise the receiving parent performs the edits. The lane maintains these links without asking the user for a separate indexing instruction. This applies to all six workstreams and Product/BFM, including waiting, deferred and closed work. A quick clarification with no change needs no record.
+
+1. Locate the parent job in the canonical project. Look up the source reference and outcome in the index and linked handoffs. Update the existing amendment for a redelivery or correction. Link other sources for the same outcome to that entry. Use the existing task for related work; create a linked task only for genuinely distinct scope.
+2. In the handoff, record a dated amendment with a descriptive title, source reference (chat/message ID, artifact path or URL), parent job, outcome, status, owner and next action. Include the specific unblock or revisit condition for waiting or deferred work, or the evidence for closure. Use a short locator and summary; keep private content at its source.
+3. In `docs/handoffs/index.md`, add or update the source reference, parent job ID and link to that amendment. In `PROJECT_BOARD.md` and the originating workstream card, update the existing job's route where needed. Follow project formatting and retain unrelated rows, locks and history. A passive arrival grants no execution authority.
+4. Reopen the written files and read back the source, parent and disposition through the index link. Verify the board and card reach the same handoff. Report the verified project link. If the parent cannot be reached, a write fails or the links cannot be verified, report **Pending routing**, identify the missing step and the responsible lane, and retain the source for recovery. The agent completes the routing; the user need not supply or maintain an index.
+
+## Return results to the originating stream
+
+Product/BFM records each settled item immediately, including a completed part of a blocked parent. An unrelated job need not finish first. Trace original handoffs, amendments and duplicate sources. A scan alone does not involve a lane.
+
+1. Write the Product/BFM Result in the existing handoff. Add a dated summary and link at the top of each originating workstream card outside generated blocks, preserving front matter, headings and other entries. Verify the links. Distinguish a private check, a live delivery and a public release.
+2. Choose truthful wording from the evidence. For execution, lead with **BFM ran · DD Mon YYYY · feature**. State what passed or failed, build or environment, evidence and remaining step with owner. For earlier work use **Already covered by BFM on [date]** with the original evidence. Do not repeat the job. For review only, deferred work, a duplicate or a stop before execution, state the disposition explicitly and never label a preview, assignment or intake as a run.
+3. Group all results for a workstream into one passive note. Where authorized, use only its exact-project binding and original chat. Respect parent-only routing for side chats. A Product-only result may use the current reply. If messaging is available, read back the dated note and evidence link in the exact chat before marking it delivered. A card write or queued message alone proves no chat delivery.
+4. Keep per-destination receipts with the result. If task messaging is unavailable or uncertain, persist the durable result and card, give a paste-ready note, and record **Return delivery: pending** with reason and owner. Never claim delivered on failure. Check the chat before recovery. Do not resend an unchanged result. Repair a missing receipt without reopening execution or waiting for an acknowledgment.
+5. When a stream reopens, surface its latest relevant outcome before proposing another run. A passive result does not start work or invoke `$bfm`. Keep the existing chats and handoff history.
+
 ## Managed workstream projections
 
 Each workstream card has an explicit managed-summary block derived from current
@@ -63,7 +82,7 @@ passive kickoff in every materially involved exact workstream task. Kickoff and
 result notices link to repository records; they do not become another source of
 truth. Per BFM run, the durable receipt allows at most one kickoff and one
 terminal/result notice per involved workstream, unless a material status change
-requires James's attention.
+requires the user's attention.
 
 ## Why compact context does not hide important work
 

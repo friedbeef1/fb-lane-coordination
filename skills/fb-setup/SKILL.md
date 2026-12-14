@@ -16,6 +16,12 @@ Reuse one indexed outcome and link the relevant cards. No self-forwarding.
 Discussion and routing can happen before `$bfm`. Only an explicit user
 `$bfm` in Product/BFM starts implementation. Setup and notices stay passive.
 
+Default delivery follows [the replacement workflow](../../docs/fb/workflow.md):
+workstreams queue evidence; Product/BFM alone selects/coordinates execution.
+Named nonoverlapping implementation comes before ONE integrated final QA/UAT
+window. No per-slice QA/reviewer, mandatory Root or acknowledgment chain.
+Existing uncertain jobs, task identities and genuine safety gates stay protected.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
@@ -53,3 +59,5 @@ source changes, merge, publish, or deploy.
 
 Use the shared [autonomy policy](../../docs/fb/autonomy.md)
 for generated project guidance. Setup preserves existing chats and active work.
+
+Use the [canonical beginner pause card](../../docs/fb/guardrails.md) for stops.

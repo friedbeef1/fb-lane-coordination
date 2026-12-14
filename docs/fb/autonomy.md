@@ -73,11 +73,10 @@ notices when available; do not create new chats or claim undelivered messages.
 Quick time/iteration limits still bound each slice. Product/BFM reslices or
 routes remaining work through Full BFM without a routine approval prompt; it
 does not reset the recovery count. Preserve green proof for unchanged work.
-Keep focused proof per slice, one whole-candidate review, and the final release
-checkpoint. Five focused recoveries do **not** permit five full validators,
-five reviewers, nested repair loops, or bypassing a failed release checkpoint.
-The existing initial-plus-final broad-check limit still applies. Complete
-available focused recovery first; reserve the final broad pass for its candidate.
+Implement selected scope, then use one integrated final QA/UAT window. Real
+repairs confirm affected failed proof only. Five recovery attempts do **not**
+permit five validators, reviewers or restarted QA cycles. Required release
+checks belong to the final candidate window; no initial broad run is added.
 
 ## Shared communication across all roles
 

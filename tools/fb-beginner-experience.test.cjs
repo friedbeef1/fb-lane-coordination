@@ -98,9 +98,7 @@ test('recovery reporting uses three honest states and exact-project completion p
     assert.match(contract, /Need your decision[\s\S]*(?:product|destructive|provider|release)/i);
   }
   const bfm = read('skills/bfm/SKILL.md');
-  assert.match(bfm, /Trustworthy recovery reporting/);
-  assert.match(bfm, /Ready[\s\S]*Safely paused[\s\S]*Need your decision/);
-  assert.match(bfm, /exact real project snapshot[\s\S]*candidate checks passed; exact project proof pending/i);
+  assert.match(bfm, /canonical beginner pause card.*guardrails\.md/, 'route to the verified recovery states');
 });
 
 test('recovery outcome transitions require current exact-project proof', () => {

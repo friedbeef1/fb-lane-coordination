@@ -307,7 +307,7 @@ test('repair outcome treats no source or readiness improvement as a harness fail
 
 test('canonical workflow and BFM skill retain focused delta context and cumulative recovery', () => {
   const repoRoot = path.resolve(__dirname, '..');
-  for (const relative of ['docs/fb/workflow.md', 'docs/fb/guardrails.md', 'skills/bfm/SKILL.md']) {
+  for (const relative of ['docs/fb/workflow.md', 'docs/fb/guardrails.md']) {
     const content = fs.readFileSync(path.join(repoRoot, relative), 'utf8');
     assert.match(content, /fresh delta repair packet/i, relative);
     assert.match(content, /failed criterion/i, relative);

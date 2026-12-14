@@ -415,9 +415,10 @@ function inspectMigrationRoot(rootPath) {
     try {
       return execFileSync('git', args, {
         cwd: root,
+        env: { ...process.env, GIT_OPTIONAL_LOCKS: '0' },
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
-      }).trim();
+      }).trimEnd();
     } catch (error) {
       const stderr = error.stderr ? String(error.stderr).trim() : '';
       throw new Error(`MIGRATION_ROOT_INVENTORY_INCOMPLETE: ${root}: ${stderr || error.message}`);
@@ -677,6 +678,154 @@ function commitCheckoutMigration(inventory, options = {}) {
     unresolvedDrift: [],
   };
   return writeCheckoutMigrationManifest(manifest, options);
+}
+
+function inventoryCheckoutRecovery(options = {}) {
+  if (Object.hasOwn(options, 'registryDir') || process.env.FB_CHECKOUT_MIGRATION_MANIFEST) {
+    throw new Error('RECOVERY_REGISTRY_OVERRIDE_FORBIDDEN: use the configured registry, not a request-selected trust root.');
+  }
+  const approvalRef = String(options.approvalRef || '').trim();
+  if (approvalRef.length < 20 || /^(?:tbd|todo|pending|approved)$/i.test(approvalRef)) {
+    throw new Error('RECOVERY_APPROVAL_REQUIRED: exact named canonical-recovery approval reference required.');
+  }
+  const canonicalPath = pathIdentity(options.canonicalPath || '');
+  const repository = canonicalMigrationRepository(canonicalPath, options.repository);
+  const priorPath = path.resolve(String(options.priorManifestPath || ''));
+  if (!fs.existsSync(priorPath) || !fs.lstatSync(priorPath).isFile()) {
+    throw new Error('RECOVERY_PRIOR_INVALID: genuine registered prior manifest required.');
+  }
+  const priorBytes = fs.readFileSync(priorPath);
+  const priorHash = handoffDigest(priorBytes);
+  if (!/^[a-f0-9]{64}$/.test(String(options.priorManifestSha256 || '')) || priorHash !== options.priorManifestSha256) {
+    throw new Error('RECOVERY_PRIOR_CHANGED: prior manifest must match its approved SHA-256.');
+  }
+  const prior = JSON.parse(priorBytes.toString('utf8'));
+  const active = Object.entries(prior.checkouts || {}).filter(([, r]) => r.state === 'active');
+  if (prior.version !== 1 || !prior.canonicalPath || active.length !== 1
+    || pathIdentity(active[0][0]) !== pathIdentity(prior.canonicalPath)
+    || priorPath !== migrationRegistryFile(prior.canonicalPath)
+    || Object.hasOwn(prior.checkouts, canonicalPath)) {
+    throw new Error('RECOVERY_PRIOR_INVALID: source must be the registered former canonical manifest.');
+  }
+  const targetPaths = [migrationRegistryFile(canonicalPath), path.join(gitCommonDirectory(canonicalPath), CHECKOUT_MIGRATION_MANIFEST)];
+  const targetExists = targetPaths.some(file => {
+    try { fs.lstatSync(file); return true; }
+    catch (error) { if (error.code === 'ENOENT') return false; throw error; }
+  });
+  if (targetExists || loadCheckoutMigrationManifest(canonicalPath)) {
+    throw new Error('RECOVERY_ALREADY_MANAGED: do not overwrite an existing canonical receipt.');
+  }
+  const verification = verifyRepositoryTaskInventory(options.taskInventory, repository);
+  const onboarding = readOnboardingReceipt(canonicalPath);
+  if (!verification.complete || !repository.projectId
+    || onboarding?.projectId !== repository.projectId
+    || bfmOnboardingEvidence(canonicalPath, { managed: false }).state !== 'verified'
+    || ONBOARDING_WORKSTREAMS.some(w => !prior.taskBindings?.[w.key]?.taskId
+      || verification.taskBindings[w.key]?.taskId !== prior.taskBindings[w.key].taskId
+      || verification.taskBindings[w.key]?.taskId !== onboarding.taskBindings?.[w.key]?.taskId)) {
+    throw new Error('RECOVERY_TASK_IDENTITY_REQUIRED: complete current inventory and the original seven receipt-bound IDs required.');
+  }
+  const declared = new Map();
+  for (const item of options.unavailableFormerRoots || []) {
+    const root = pathIdentity(item.path || '');
+    const reason = String(item.reason || '').trim();
+    if (!Object.hasOwn(prior.checkouts, root) || root === canonicalPath || declared.has(root)
+      || reason.length < 25 || /\b(?:tbd|todo|placeholder)\b/i.test(reason)) {
+      throw new Error('RECOVERY_UNAVAILABLE_ROOT_INVALID: exact prior root and concrete uncertainty reason required.');
+    }
+    declared.set(root, reason);
+  }
+  if (!declared.size) throw new Error('RECOVERY_UNAVAILABLE_ROOT_REQUIRED: normal migration remains the route for readable roots.');
+  if (!declared.has(pathIdentity(prior.canonicalPath))) {
+    throw new Error('RECOVERY_PRIOR_CANONICAL_UNAVAILABLE_REQUIRED: the former active canonical root itself must be unavailable.');
+  }
+  const roots = [{ ...inspectMigrationRoot(canonicalPath), inventoryState: 'current' }];
+  const unavailable = [];
+  for (const [rawPath, recorded] of Object.entries(prior.checkouts)) {
+    const root = pathIdentity(rawPath);
+    if (!CHECKOUT_STATES.has(recorded.state)) throw new Error('RECOVERY_PRIOR_INVALID: unsupported prior checkout state.');
+    if (recorded.state === 'retired') {
+      if (declared.has(root)) throw new Error('RECOVERY_UNAVAILABLE_ROOT_INVALID: retired evidence is not a new loss.');
+      roots.push({ path: root, ...migrationRootEvidence(recorded), inventoryState: 'historical-retired', priorState: 'retired' });
+      continue;
+    }
+    if (declared.has(root)) {
+      let unavailable = false;
+      try {
+        const stat = fs.statSync(root);
+        if (!stat.isDirectory()) unavailable = true;
+        else {
+          try { execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_OPTIONAL_LOCKS: '0' } }); }
+          catch (error) {
+            if (/not a git repository/i.test(String(error.stderr || ''))) unavailable = true;
+            else throw error;
+          }
+        }
+      } catch (error) {
+        if (error.code === 'ENOENT' && !error.spawnargs) unavailable = true;
+        else throw error;
+      }
+      if (!unavailable) throw new Error('RECOVERY_ROOT_READABLE: a functioning Git checkout cannot be declared unavailable.');
+    } else {
+      const local = path.join(gitCommonDirectory(root), CHECKOUT_MIGRATION_MANIFEST);
+      if (fs.existsSync(local)) {
+        const localManifest = JSON.parse(fs.readFileSync(local, 'utf8'));
+        if (pathIdentity(localManifest.canonicalPath || '') === root || localManifest.checkouts?.[root]?.state === 'active') {
+          throw new Error('RECOVERY_FORMER_ACTIVE: readable former root retains active local authority; use normal migration.');
+        }
+      }
+    }
+    let observed;
+    try { observed = inspectMigrationRoot(root); }
+    catch (error) {
+      if (!declared.has(root) || !/^MIGRATION_ROOT_(?:INACCESSIBLE|INVENTORY_INCOMPLETE):/.test(error.message)) throw error;
+      if (!recorded.handoffs || !recorded.routing || !Array.isArray(recorded.dirt) || !Array.isArray(recorded.worktrees)) {
+        throw new Error('RECOVERY_PRIOR_INVALID: historical evidence is incomplete; cannot invent its missing fields.');
+      }
+      unavailable.push({ path: root, reason: declared.get(root), currentInventory: 'unavailable', historicalCompleteness: 'unknown' });
+      roots.push({ path: root, ...migrationRootEvidence(recorded), inventoryState: 'unavailable', priorState: recorded.state });
+      continue;
+    }
+    if (declared.has(root)) throw new Error('RECOVERY_ROOT_READABLE: inventory this root normally, never label readable evidence unavailable.');
+    roots.push({ ...observed, inventoryState: 'current', priorState: recorded.state });
+  }
+  const differences = discoverMigrationDifferences(roots);
+  for (const item of unavailable) differences.push({
+    id: migrationDifferenceId(item.path, 'unavailable-inventory', '', priorHash, item.reason),
+    kind: 'unavailable-inventory', canonical: { root: canonicalPath, value: 'current inventory observed' },
+    source: { root: item.path, value: 'historical snapshot only; current inventory unavailable' },
+  });
+  return {
+    version: 1, canonicalPath, repository, roots, differences,
+    taskBindings: verification.taskBindings, taskRebind: { status: 'complete', pending: [] },
+    recovery: { version: 1, status: 'accepted-historical-gap', approvalRef,
+      priorManifestPath: priorPath, priorManifestSha256: priorHash,
+      priorRepository: prior.repository, unavailableFormerRoots: unavailable },
+  };
+}
+
+function commitCheckoutRecovery(inventory, options = {}) {
+  const fresh = inventoryCheckoutRecovery(options);
+  if (JSON.stringify(inventory.roots) !== JSON.stringify(fresh.roots)
+    || JSON.stringify(inventory.recovery) !== JSON.stringify(fresh.recovery)
+    || JSON.stringify(inventory.taskBindings) !== JSON.stringify(fresh.taskBindings)) {
+    throw new Error('RECOVERY_STALE: source, approval, task identity or checkout inventory changed; re-inventory.');
+  }
+  const supplied = new Map((inventory.differences || []).map(d => [d.id, String(d.disposition || '').trim()]));
+  const differences = fresh.differences.map(d => ({ ...d, disposition: supplied.get(d.id) || '' }));
+  if (supplied.size !== differences.length || differences.some(d => d.disposition.length < 25
+    || /\b(?:tbd|todo|placeholder)\b/i.test(d.disposition))) {
+    throw new Error('RECOVERY_DISPOSITION_REQUIRED: disposition every difference and explicitly accept each historical gap.');
+  }
+  const checkouts = Object.fromEntries(fresh.roots.map(root => [root.path, {
+    state: root.path === fresh.canonicalPath ? 'active' : root.priorState === 'retired' ? 'retired' : 'quarantined',
+    ...migrationRootEvidence(root), inventoryState: root.inventoryState,
+  }]));
+  return writeCheckoutMigrationManifest({ version: 1, canonicalPath: fresh.canonicalPath,
+    repository: fresh.repository, checkouts, differences, taskBindings: fresh.taskBindings,
+    taskRecords: Object.entries(fresh.taskBindings).map(([workstream, b]) => ({ workstream, taskId: b.taskId })),
+    taskRebind: fresh.taskRebind, routingReceipts: {}, unresolvedDrift: [], recovery: fresh.recovery,
+  }, { registryDir: migrationRegistryDirectory() });
 }
 
 function recordCheckoutTaskRebind(rootDir, taskInventory, repository, options = {}) {
@@ -950,18 +1099,20 @@ function ensureWorktreeContainerIgnored(primary) {
   }
 }
 
-function renderQueueSummary(tasks = [], currentId = '') {
+function renderQueueSummary(tasks = [], currentId = '', handoffQueue = {}) {
   const current = tasks.find(task => task.id === currentId)
     || tasks.find(task => /^in progress$/i.test(task.status));
   const next = tasks.find(task => /^ready$/i.test(task.status) && (!current || task.id !== current.id));
   const blocked = tasks.filter(task => /^blocked\b/i.test(task.status));
+  const nextLabel = next ? `${next.id} — ${next.scope}` : handoffQueue.ready?.[0] || 'None';
   const blockerText = blocked.map(task => {
     const reason = task.details && task.details.blockers ? task.details.blockers : task.scope;
     return `${task.id} — ${reason}`;
   });
   return [
     `Current: ${current ? `${current.id} — ${current.scope}` : 'None'}`,
-    `Next ready: ${next ? `${next.id} — ${next.scope}` : 'None'}`,
+    `Next ready: ${handoffQueue.error ? 'Unverified — ' + handoffQueue.error : nextLabel}`,
+    ...(handoffQueue.ready?.length ? [`Ready handoffs: ${handoffQueue.ready.join(', ')}`] : []),
     `External blocks: ${blockerText.length ? blockerText.join('; ') : 'None'}`,
   ].join('\n');
 }
@@ -1146,7 +1297,7 @@ const BFM_DISPOSITIONS = new Set([
 ]);
 
 function scannerWorkstream(lane) {
-  return String(lane || '').replace(/^fb-/, '').toLowerCase();
+  return String(lane || '').toLowerCase().replace(/^fb-/, '');
 }
 
 function handoffFrontmatter(markdown) {
@@ -1156,6 +1307,16 @@ function handoffFrontmatter(markdown) {
   for (const line of match[1].split(/\r?\n/)) {
     const field = line.match(/^([a-z_]+):\s*(.*?)\s*$/i);
     if (field) metadata[field[1].toLowerCase()] = field[2];
+  }
+  if (metadata.type === 'fb-lane-handoff') {
+    for (const [key, alias] of [['task', 'task_id'], ['lane', 'from_workstream']]) {
+      if (!metadata[alias]) continue;
+      const value = key === 'lane' ? 'fb-' + scannerWorkstream(metadata[alias]) : metadata[alias];
+      if (metadata[key] && (key === 'lane' ? 'fb-' + scannerWorkstream(metadata[key]) : metadata[key]) !== value) {
+        throw new Error(`Conflicting handoff metadata: ${key}=${metadata[key]}, ${alias}=${metadata[alias]}`);
+      }
+      metadata[key] = value;
+    }
   }
   return metadata;
 }
@@ -1354,6 +1515,22 @@ function quarantinedHandoffRecords(migration, root, errors) {
   return records;
 }
 
+// Include regular files deliberately omitted by Git sparse checkout. A deleted
+// working copy must never be reconstructed from a normal index entry.
+function handoffNames(root) {
+  const directory = path.join(root, 'docs', 'handoffs');
+  const names = new Set(fs.existsSync(directory) ? fs.readdirSync(directory) : []);
+  const dotGit = path.join(root, '.git');
+  if (fs.existsSync(dotGit) && (fs.statSync(dotGit).isFile() || fs.existsSync(path.join(dotGit, 'HEAD')))) {
+    const entries = execFileSync('git', ['ls-files', '-t', '-z', '--', 'docs/handoffs'], {cwd: root, encoding: 'utf8'});
+    for (const entry of entries.split('\0')) {
+      const match = /^S docs\/handoffs\/([^/]+\.md)$/.exec(entry);
+      if (match) names.add(match[1]);
+    }
+  }
+  return [...names].filter(name => name.endsWith('.md') && name !== 'index.md').sort();
+}
+
 function handoffAuditRecords(rootDir, options = {}) {
   const records = new Map();
   const errors = [];
@@ -1372,12 +1549,9 @@ function handoffAuditRecords(rootDir, options = {}) {
       continue;
     }
     const directory = path.join(root, 'docs', 'handoffs');
-    if (!fs.existsSync(directory)) continue;
     let names;
     try {
-      names = fs.readdirSync(directory)
-        .filter(name => name.endsWith('.md') && name !== 'index.md')
-        .sort();
+      names = handoffNames(root);
     } catch (error) {
       errors.push(`${directory} (${error.code || 'READ_ERROR'})`);
       continue;
@@ -1387,7 +1561,7 @@ function handoffAuditRecords(rootDir, options = {}) {
       if (!handoffIncludedForAudit(root, relative, linkedDeltas)) continue;
       const absolute = path.join(directory, name);
       try {
-        const contents = fs.readFileSync(absolute);
+        const contents = readCheckoutFile(root, relative);
         const markdown = contents.toString('utf8');
         const metadata = handoffFrontmatter(markdown) || {};
         const record = {
@@ -1530,16 +1704,19 @@ function assertNoOrphanReadyHandoffs(rootDir, selected, options = {}) {
 }
 
 function scanWorkstreamHandoffs(rootDir, options = {}) {
-  const handoffsDir = path.join(rootDir, 'docs', 'handoffs');
   const workstreams = Object.fromEntries(BFM_WORKSTREAMS.map(workstream => [workstream, { ready: [], blocked: [] }]));
   const selectedByTask = new Map();
   const blockedCandidates = [];
-  const files = fs.existsSync(handoffsDir)
-    ? fs.readdirSync(handoffsDir).filter(file => file.endsWith('.md') && file !== 'index.md').sort()
-    : [];
-  for (const file of files) {
+  const handoffs = [];
+  for (const file of handoffNames(rootDir)) {
     const relative = `docs/handoffs/${file}`;
-    const metadata = handoffFrontmatter(fs.readFileSync(path.join(handoffsDir, file), 'utf8'));
+    const body = readCheckoutFile(rootDir, relative).toString('utf8');
+    const metadata = handoffFrontmatter(body);
+    const proseStatus = [...body.matchAll(/^\s*(?:[-*+]\s+)?(?:\*\*)?Status(?::(?:\*\*)?|\*\*:)\s*(.+?)\s*$/gim)].at(-1)?.[1];
+    handoffs.push({relative, task: metadata?.task || '', role: bfmEvidenceRole(metadata?.lane),
+      status: metadata?.status || proseStatus || 'unclassified',
+      amendments: [...body.matchAll(/^#{2,6}\s+([^\r\n]*\bamendments?\b[^\r\n]*)$/gim)].map(match => match[1]),
+    });
     if (!metadata || metadata.type !== 'fb-lane-handoff') continue;
     const workstream = scannerWorkstream(metadata.lane);
     if (!BFM_WORKSTREAMS.includes(workstream)) continue;
@@ -1567,7 +1744,7 @@ function scanWorkstreamHandoffs(rootDir, options = {}) {
   }
   const candidates = BFM_WORKSTREAMS.flatMap(workstream => workstreams[workstream].ready);
   assertNoOrphanReadyHandoffs(rootDir, candidates, options);
-  return { workstreams, candidates, selected: candidates, blockedCandidates };
+  return { workstreams, candidates, selected: candidates, blockedCandidates, handoffs };
 }
 
 function bfmEvidenceRole(lane) {
@@ -1683,11 +1860,23 @@ function normalizedBoardLocks(value) {
     .filter(Boolean))].sort();
 }
 
+function readCheckoutFile(root, relative) {
+  try {
+    return fs.readFileSync(path.join(root, relative));
+  } catch (error) {
+    if (error.code !== 'ENOENT' || !fs.existsSync(path.join(root, '.git'))) throw error;
+    const entry = execFileSync('git', ['ls-files', '-t', '--stage', '-z', '--', relative], { cwd: root, encoding: 'utf8' });
+    const [header, filename] = entry.split('\t');
+    const blob = /^S 100(?:644|755) ([0-9a-f]{40,64}) 0$/.exec(header);
+    if (!blob || filename !== relative + '\0') throw error;
+    return execFileSync('git', ['cat-file', 'blob', blob[1]], { cwd: root, maxBuffer: 32 * 1024 * 1024 });
+  }
+}
+
 function readBfmIntakeFile(rootDir, relative, missing) {
   const absolute = path.join(rootDir, relative);
   try {
-    if (!fs.statSync(absolute).isFile()) throw Object.assign(new Error('not a file'), { code: 'ENOTFILE' });
-    return fs.readFileSync(absolute, 'utf8');
+    return readCheckoutFile(rootDir, relative).toString('utf8');
   } catch (error) {
     missing.push(`${absolute} (${error.code || 'READ_ERROR'})`);
     return '';
@@ -1780,7 +1969,7 @@ function collectBfmIntakeInventories(canonicalRoot, options = {}) {
     let boardTasks = [];
     if (boardSource) {
       try {
-        boardTasks = parseBoard(path.join(root, 'PROJECT_BOARD.md')).tasks;
+        boardTasks = parseBoard(path.join(root, 'PROJECT_BOARD.md'), boardSource).tasks;
       } catch (error) {
         missing.push(`${path.join(root, 'PROJECT_BOARD.md')} (${error.message})`);
       }
@@ -2147,11 +2336,10 @@ function refreshBfmRoutingReceipts(rootDir, options = {}) {
 }
 
 function assertNoContradictoryCanonicalHandoffs(rootDir) {
-  const directory = path.join(rootDir, 'docs', 'handoffs');
   const byTask = new Map();
-  for (const file of fs.readdirSync(directory).filter(name => name.endsWith('.md') && name !== 'index.md').sort()) {
+  for (const file of handoffNames(rootDir)) {
     const relative = `docs/handoffs/${file}`;
-    const source = fs.readFileSync(path.join(directory, file), 'utf8');
+    const source = readCheckoutFile(rootDir, relative).toString('utf8');
     const metadata = handoffFrontmatter(source);
     if (!metadata || metadata.type !== 'fb-lane-handoff') continue;
     const task = String(metadata.task || '').trim();
@@ -2225,6 +2413,28 @@ function recommendedBfmExecution(candidates) {
   return { order, waves: waves.filter(Boolean) };
 }
 
+function previewCoverage(inventory, handoffs) {
+  const board = 'PROJECT_BOARD.md';
+  const index = 'docs/handoffs/index.md';
+  const cards = [...inventory.cardSources].map(([role, source]) => ({
+    role, path: `docs/workstreams/${BFM_EVIDENCE_ROLE_FILES.get(role)}`,
+    references: [...new Set(markdownLinkTargets(source))],
+  }));
+  const known = new Set([index, ...handoffs.map(item => item.relative)]);
+  const unresolved = [];
+  const routing = [[board, markdownLinkTargets(inventory.boardSource)], [index, markdownLinkTargets(inventory.indexSource)],
+    ...cards.map(card => [card.path, card.references])];
+  for (const [from, references] of routing) {
+    for (const target of new Set(references)) {
+      const file = target.split(/[?#]/, 1)[0];
+      if (!file.endsWith('.md') || /^(?:[a-z]+:|\/)/i.test(file)) continue;
+      const relative = file.startsWith('docs/') ? path.posix.normalize(file) : path.posix.join(path.posix.dirname(from), file);
+      if (/^docs\/handoffs\/[^/]+\.md$/.test(relative) && !known.has(relative)) unresolved.push({from, target});
+    }
+  }
+  return {board, index, cards, handoffs, unresolved};
+}
+
 function freezeBfmIntake(rootDir, options = {}) {
   const canonicalRoot = pathIdentity(rootDir);
   const migration = assertCanonicalCheckout(canonicalRoot, 'BFM intake freeze');
@@ -2262,11 +2472,11 @@ function freezeBfmIntake(rootDir, options = {}) {
       if (auditRoot === canonicalRoot) continue;
       if (!handoffIncludedForAudit(auditRoot, relative, linkedDeltas)) continue;
       const absolute = path.join(auditRoot, relative);
-      if (!fs.existsSync(absolute)) continue;
       let source;
       try {
-        source = fs.readFileSync(absolute, 'utf8');
+        source = readCheckoutFile(auditRoot, relative).toString('utf8');
       } catch (error) {
+        if (error.code === 'ENOENT') continue;
         routeErrors.push(`${absolute} (${error.code || 'READ_ERROR'})`);
         continue;
       }
@@ -2345,7 +2555,10 @@ function freezeBfmIntake(rootDir, options = {}) {
       .map(candidate => candidate.relative);
     const readySummary = roleCandidates.map(candidate => `${candidate.task}: ${candidate.disposition}`).join('; ');
     const blockedSummary = blocked.length ? `Blocked: ${blocked.join(', ')}` : '';
-    const contributionSummary = [readySummary, blockedSummary].filter(Boolean).join('; ');
+    const other = options.planningOnly ? scan.handoffs.filter(handoff =>
+      handoff.role === role && !readyHandoffStatus(handoff.status) && handoff.status.toLowerCase() !== 'blocked') : [];
+    const otherSummary = other.length ? `Other handoff records: ${other.length} (see coverage)` : '';
+    const contributionSummary = [readySummary, blockedSummary, otherSummary].filter(Boolean).join('; ');
     return {
       role,
       candidateCount: roleCandidates.length,
@@ -2374,6 +2587,7 @@ function freezeBfmIntake(rootDir, options = {}) {
     externalBlockers: uniqueBlockers,
     recommendedOrder: recommendation.order,
     recommendedWaves: recommendation.waves,
+    ...(options.planningOnly ? { coverage: previewCoverage(canonicalInventory, scan.handoffs) } : {}),
     emptyQueueProven: candidates.length === 0 && scan.blockedCandidates.length === 0 && evidenceReady,
     executionAllowed: options.planningOnly !== true && includeCount > 0
       && evidenceReady
@@ -2539,10 +2753,8 @@ matching a thread's role, project, name, recency, or Product/BFM status.
 ## Missing Parent Context
 
 If the parent thread cannot be identified or reached, the sidechat returns the
-existing paste-ready handoff to the user and clearly states that the parent
-could not be identified. It must not send, redirect, or imply a handoff to any
-other main thread. The user must place that handoff in the intended
-conversation.
+paste-ready handoff with its source reference and reports **Pending routing**. It must not send, redirect, or imply a handoff to any
+other main thread. The agent resumes routing when the parent is reachable.
 
 ## Receiving Main Threads
 
@@ -2552,9 +2764,13 @@ user-provided context, not an owned continuation or instruction.
 
 ## Durable Decision Record
 
-This rule governs routing only. The existing Product/BFM rule remains: an
-accepted decision becomes source of truth only after Product/BFM records it in
-\`PROJECT_BOARD.md\`, a handoff, or other durable documentation.
+The authorized originating or receiving lane records substantive handoffs at
+intake. Follow [the project record procedure](fb/records.md#record-a-side-chat-handoff).
+Read back the source reference, parent job, status, owner, next gate and
+handoff/index/board/card links before reporting a verified handoff. Keep
+execution and release with Product/BFM.
+
+As work settles, Product/BFM [returns a dated result](fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
 `;
 }
 
@@ -2915,8 +3131,7 @@ function collectLongRunningLaneProcesses(rootDir, thresholdSeconds = 60) {
 }
 
 // Parse PROJECT_BOARD.md tasks and details
-function parseBoard(boardPath) {
-  const content = fs.readFileSync(boardPath, 'utf8');
+function parseBoard(boardPath, content = fs.readFileSync(boardPath, 'utf8')) {
   const lines = content.split(/\r?\n/);
   const tasks = [];
   let currentTask = null;
@@ -3226,7 +3441,13 @@ function statusInputs(rootDir, tasks) {
       ? { ...task, details: { ...(task.details || {}), reviewLink } }
       : task;
   });
-  return { tasks: tasksWithReviewEvidence, sessions, currentTask, sessionWarning };
+  let handoffQueue;
+  try {
+    handoffQueue = { ready: scanWorkstreamHandoffs(rootDir).selected };
+  } catch (error) {
+    handoffQueue = { error: error.message };
+  }
+  return { tasks: tasksWithReviewEvidence, sessions, currentTask, sessionWarning, handoffQueue };
 }
 
 function workingModeFor(target, stage) {
@@ -3304,7 +3525,7 @@ function renderBeginnerStatus(inputs = {}) {
   if (!target) {
     return [
       'FB status',
-      renderQueueSummary(inputs.tasks || [], ''),
+      renderQueueSummary(inputs.tasks || [], '', inputs.handoffQueue),
       'Current objective: No active objective found.',
       'Working mode: Planning',
       'Stage: Understanding',
@@ -3354,7 +3575,7 @@ function renderBeginnerStatus(inputs = {}) {
 
   const lines = [
     'FB status',
-    renderQueueSummary(inputs.tasks || [], task.id),
+    renderQueueSummary(inputs.tasks || [], task.id, inputs.handoffQueue),
     `Current objective: ${objective}`,
     `Working mode: ${workingModeFor(target, stage)}`,
     `Stage: ${stage}`,
@@ -4892,6 +5113,60 @@ function sendMcpResponse(id, result, error = null) {
 
 // Both interfaces share the same operations and safety checks. No server is
 // started by the local command. Legacy MCP remains an opt-in compatibility API.
+function coordinateProjectDelivery(rootDir, input) {
+  const { coordinate } = require('./fb-coordination.cjs');
+  const migration = assertCanonicalCheckout(rootDir, 'delivery coordination');
+  const identity = bfmOnboardingEvidence(rootDir, migration);
+  if (identity.state !== 'verified') throw new Error('Current exact-project identity required; repair setup only when it is actually stale');
+  const receipt = readOnboardingReceipt(rootDir);
+  const context = {
+    root: pathIdentity(rootDir), directory: gitCommonDirectory(rootDir),
+    projectId: receipt.projectId, productTaskId: receipt.taskBindings.product.taskId,
+    candidates: [], executionAllowed: false, activeLocks: [], now: Date.now(),
+    resourceAdmission: input.resourceAdmission,
+  };
+  const event = input.event;
+  if (!event || typeof event !== 'object' || Array.isArray(event)) throw new Error('Coordination event required');
+  if (!['preview', 'status'].includes(event.type) && event.actor !== context.productTaskId) {
+    throw new Error('Only the exact project Product task may coordinate execution');
+  }
+  if (['preview', 'select'].includes(event.type)) {
+    const dispositions = event.dispositions;
+    const ledger = freezeBfmIntake(rootDir, event.type === 'preview'
+      ? { planningOnly: true, dispositions: {} } : { dispositions });
+    context.candidates = ledger.candidates.map(c => ({
+      task: c.task, status: 'ready', handoff: c.relative, dependencies: c.dependencies,
+      digest: handoffDigest(readCheckoutFile(rootDir, c.relative)),
+    }));
+    context.executionAllowed = ledger.executionAllowed;
+    context.activeLocks = ledger.activeLocks.flatMap(lock => lock.tasks.map(task => ({ task, paths: [lock.path], resources: [] })));
+    if (event.type === 'preview') {
+      const open = ledger.coverage.handoffs.some(item => !/^(done|closed|completed|rejected|duplicate|superseded|archived)$/i.test(item.status));
+      return { ...coordinate(event, context), empty: ledger.emptyQueueProven && !open && ledger.coverage.unresolved.length === 0,
+        coverage: ledger.coverage, roles: ledger.roles, blockers: ledger.externalBlockers, gates: ledger.approvalGates };
+    }
+  } else if (event.type === 'reserve') {
+    const state = coordinate({ type: 'status' }, context);
+    const selected = state.selection[event.task];
+    if (!selected || typeof selected.handoff !== 'string' || !/^docs\/handoffs\/[^/]+\.md$/.test(selected.handoff)) {
+      throw new Error('Task is outside the frozen Product scope');
+    }
+    const source = fs.readFileSync(path.join(rootDir, selected.handoff));
+    const metadata = handoffFrontmatter(source.toString('utf8'));
+    const { tasks } = parseBoard(path.join(rootDir, 'PROJECT_BOARD.md'));
+    const task = tasks.find(t => t.id === event.task);
+    const gates = [task?.details?.approval, task?.details?.blockers].filter(Boolean)
+      .filter(value => !/^(?:approved|none|not required|\(none\))(?:\b|\s|—|-|:|$)/i.test(String(value)));
+    context.executionAllowed = migration.unresolvedDrift === 0 && gates.length === 0
+      && migration.taskRebind?.status === 'complete' && migration.taskRebind.pending.length === 0;
+    context.candidates = [{ task: event.task, status: metadata?.type === 'fb-lane-handoff' && readyHandoffStatus(metadata.status) ? 'ready' : 'blocked',
+      digest: crypto.createHash('sha256').update(source).digest('hex') }];
+    context.completedTasks = tasks.filter(t => normalizedStatus(t.status) === 'done').map(t => t.id);
+    context.activeLocks = activeBoardLocks(tasks).flatMap(lock => lock.tasks.map(id => ({ task: id, paths: [lock.path], resources: [] })));
+  }
+  return coordinate(event, context);
+}
+
 function executeLocalOperation(name, toolArgs = {}, transport = 'local') {
   if (!toolArgs || typeof toolArgs !== 'object' || Array.isArray(toolArgs)) {
     throw new Error('Local operation input must be a JSON object.');
@@ -4910,7 +5185,10 @@ function executeLocalOperation(name, toolArgs = {}, transport = 'local') {
     if (MCP_MUTATIONS.has(name)) {
       assertCanonicalCheckout(workspaceRoot, `${name} local operation mutation`);
     }
-    if (name === 'fb_control_event_validate') {
+    if (name === 'fb_delivery_coordinate') {
+      structuredContent = coordinateProjectDelivery(workspaceRoot, toolArgs);
+      message = JSON.stringify(structuredContent);
+    } else if (name === 'fb_control_event_validate') {
       const { workspacePath, ...event } = toolArgs;
       structuredContent = validateMcpStageEvent(event);
       message = JSON.stringify(structuredContent);
@@ -5275,75 +5553,42 @@ function fbHarnessRoute() {
   return `${FB_HARNESS_ROUTE_START}
 ## FB coordination route
 
-The graph is the product-delivery map. Workstream loops investigate and improve
-parts of it. Product/BFM navigates the graph, and Codex executes its approved
-sequence.
+Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional. See [Product intake](docs/fb/start.md#start-in-productbfm).
 
-Default execution uses focused proof per slice, one whole-candidate review,
-and one final release checkpoint. Follow [Autonomous BFM](docs/fb/autonomy.md):
-an explicit user invocation shows the plan and continues routine authorized
-work without another okay. Full BFM recovery permits up to five distinct,
-evidence-backed attempts per issue; counts survive slices and resumes. Quick
-budgets, safety, authority, locks and **Push Live** gates remain controlling.
+Follow [the replacement workflow](docs/fb/workflow.md): User, Business, Design,
+Tech, Discovery and Bugs discuss/investigate concurrently; handoffs stay queued.
+Only explicit user $bfm in Product/BFM selects/deduplicates scope and starts work.
+Product assigns named nonoverlapping writers; independent scope can run in parallel.
+No mandatory Root/coordinator/ACK chain or per-slice QA/tests/reviewer loops.
 
-The visible workflow is **Goal → Split → only the relevant workstreams →
-Verify evidence → Merge findings → Implement → Verify candidate → One clear
-result**. A relevant workstream uses **Send this to Product.** Product/BFM owns
-one fresh-context integrated candidate verification before the clear result.
-Internal records and route names remain diagnostic rather than extra user
-steps.
+Implement first; Product coordinates ONE integrated final QA/UAT/security/core-journey
+window. Repair real failures there and confirm affected failed proof only. Use
+[local tools](docs/fb/local-tools.md#minimal-delivery-operation) for selected scope,
+exclusive claims and accurate assigned/dispatched/running/completed/blocked states.
+Unknown old invocation ownership remains held until actual terminal proof; a doc
+edit or quiet process list does not cancel pending work. Actual shared jobs retain
+the existing resource guard and current admission. Lightweight work needs no Root.
 
-Read [the FB harness](docs/fb/README.md) after using
-\`node tools/fb-lane.cjs status --context\` for active work and locks. Then follow
-\`docs/handoffs/index.md\` and the linked handoff. Open the full
-\`PROJECT_BOARD.md\` only when the compact packet is insufficient or
-contradictory. Use the focused page that matches the task:
+As work settles, Product/BFM [returns a dated result](docs/fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
 
-Start in Product/BFM by default. Describe the goal once. Product routes only the relevant questions and sequences the work. Direct specialist chats remain optional.
-Relevant
-workstreams create handoffs ready for Product
-intake; ready is neither approval nor execution authority. \`$bfm\` freezes
-intake, and Product must disposition every candidate before source execution.
-Product/BFM then reconciles all six, records the consolidated Project Start
-Brief and Build Brief, refreshes and freezes the active graph snapshot, resolves
-gaps and conflicts, and applies Product priorities. Handoffs stay queued inputs;
-BFM executes the approved graph sequence through one integration pass.
-
-Complete task identity reconciliation runs on setup, install, upgrade,
-canonical-root change, task drift, or duplicate evidence. Routine \`$bfm\`
-validates the healthy receipt fingerprint without enumerating or reconciling
-sidebar tasks.
-
-Setup and BFM mutate only the active canonical checkout. Before execution,
-Product/BFM shows the complete intake ledger across all six evidence workstreams
-plus the control centre. Checkout moves use transactional migration and keep
-former roots quarantined and recoverable. Only **Push Live** authorizes release.
-
-For returning-project health, use \`$fb-lane status\` for the beginner card.
-For routine operational orientation, use CLI
-\`node tools/fb-lane.cjs status --context\`. Reserve \`--details\` for raw diagnostics.
-Use [local tools](docs/fb/local-tools.md) for structured operations; no MCP
-server is registered or required by the plugin.
-
+Keep current chats, IDs, history, dirty app work and stricter safety rules.
+- Finding severity, proportional proof and sufficient-evidence stopping:
+  [Security-first delivery](docs/fb/evidence.md#security-first-risk-proportionate-delivery)
+- Test This Now and Verification Handoff: [evidence.md](docs/fb/evidence.md)
+- [FB guide](docs/fb/README.md)
 - First project, plan, lanes, or approval: [start.md](docs/fb/start.md)
 - Ownership, BFM execution, and closeout: [workflow.md](docs/fb/workflow.md)
-- Test This Now and Verification Handoff: [evidence.md](docs/fb/evidence.md)
-- Sidechat-parent routing and recovery: [guardrails.md](docs/fb/guardrails.md)
-  plus [the project sidechat rule](docs/sidechat-parent-thread-routing.md)
-- Session intake, promotion, checkpoints, recall, review, and closeout:
-  [sessions.md](docs/fb/sessions.md)
-- Eval selection, authority, Quality Gaps, and revision loops:
-  [evals.md](docs/fb/evals.md)
-- Authoritative records, verification reuse, and compact closeout:
-  [records.md](docs/fb/records.md)
-- Graph-directed targeted reading and safe fallback:
-  [graph.md](docs/fb/graph.md)
-- Rules-first routing, pairwise QA, layered gates, and bounded configuration
-  evolution: [control-loop.md](docs/fb/control-loop.md)
-- Project-local continuous learning and lesson closeout:
-  [learning.md](docs/fb/learning.md)
+- Sidechat-parent routing and recovery: [guardrails.md](docs/fb/guardrails.md) and [the project sidechat rule](docs/sidechat-parent-thread-routing.md).
 
-Project-specific instructions and stricter safety rules win.
+Use \`node tools/fb-lane.cjs status --context\`, then \`docs/handoffs/index.md\` and
+the linked handoff. Fall back to \`PROJECT_BOARD.md\` for full detail.
+For returning-project health use \`$fb-lane status\`.
+Handoffs ready for Product intake stay queued. Ready is neither approval nor execution authority.
+\`$bfm\` freezes intake. Product must disposition every candidate and reconcile
+the Project Start Brief and Build Brief. BFM executes the approved graph sequence.
+- Bounded recovery and communication: [autonomy](docs/fb/autonomy.md)
+- Sidechat, privacy, credential, destructive and release gates: [guardrails](docs/fb/guardrails.md)
+Only **Push Live** authorizes public merge/publication/deployment. No MCP required.
 ${FB_HARNESS_ROUTE_END}`;
 }
 
@@ -5441,11 +5686,11 @@ function handleBootstrap(args = []) {
   }
 
   const sidechatGuideMarkdown = `### Sidechat-to-Main Prompt Handoff
-Sidechats are discussion and planning spaces by default. Use them to ask questions, compare options, review tradeoffs, produce recommendations, and generate a paste-ready handoff for their originating parent main thread. They do not own board updates, handoff files, source changes, commits, validation, or closeout; Product/BFM retains those execution and durable-record responsibilities.
+A sidechat sends a substantive handoff only to its originating parent main thread. See \`docs/sidechat-parent-thread-routing.md\`; a non-parent main treats it as ordinary user-provided context. If the parent is unreachable, preserve the source and report pending routing.
 
-Parent-thread routing is mandatory: read \`docs/sidechat-parent-thread-routing.md\` from the project root. A sidechat may hand off only to its originating parent main thread; never infer another destination from role, project, name, recency, or Product/BFM status. If the parent cannot be identified or reached, return the paste-ready handoff to the user. A non-parent main thread treats it as ordinary user-provided context.
+The receiving lane owns [recording and verifying the handoff](docs/fb/records.md#record-a-side-chat-handoff) at intake. Product/BFM retains execution and closeout. Quick clarifications with no new outcome need no record.
 
-A sidechat prompt is not source of truth until Product/BFM records it in \`PROJECT_BOARD.md\`, the relevant handoff, or durable docs. Keep tiny questions lightweight: no new command, dashboard, \`doctor\` expansion, source behavior, or required ceremony is needed for a quick clarification.
+As work settles, Product/BFM [returns a dated result](docs/fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
 
 When a sidechat prepares work for Product/BFM, use this output shape:
 
@@ -5698,6 +5943,20 @@ If Product/BFM sees repeated workflow failure, coordination friction, stale stat
 
 function handleMigrationCommand(args = []) {
   const operation = String(args[0] || '').toLowerCase();
+  if (operation === 'recovery-inventory' || operation === 'recover') {
+    if (!args[1]) throw new Error('Usage: migration recovery-inventory|recover <request.json>');
+    const request = JSON.parse(fs.readFileSync(path.resolve(args[1]), 'utf8'));
+    const inventory = operation === 'recover' ? request.reviewedInventory : inventoryCheckoutRecovery(request);
+    if (!inventory || !Array.isArray(inventory.differences)) throw new Error('RECOVERY_REVIEW_REQUIRED: preserve the exact recovery-inventory result as reviewedInventory.');
+    if (operation === 'recover' && (Object.keys(request.dispositions || {}).length !== inventory.differences.length
+      || inventory.differences.some(d => !Object.hasOwn(request.dispositions || {}, d.id)))) {
+      throw new Error('RECOVERY_DISPOSITION_REQUIRED: exact reviewed difference IDs required, without omissions or extras.');
+    }
+    for (const difference of inventory.differences) difference.disposition = request.dispositions?.[difference.id];
+    const result = operation === 'recover' ? commitCheckoutRecovery(inventory, request) : inventory;
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+    return;
+  }
   if (operation === 'inventory' || operation === 'commit') {
     const requestPath = path.resolve(args[1] || '');
     if (!args[1] || !fs.existsSync(requestPath)) {
@@ -5932,6 +6191,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  coordinateProjectDelivery,
   executeLocalOperation,
   captureQuickCandidateScope,
   collectQuickCandidateChanges,
@@ -5958,6 +6218,8 @@ module.exports = {
   checkoutMigrationSnapshot,
   commitCheckoutMigration,
   inventoryCheckoutMigration,
+  inventoryCheckoutRecovery,
+  commitCheckoutRecovery,
   recordCheckoutTaskRebind,
   refreshBfmRoutingReceipts,
   assertCanonicalCheckout,

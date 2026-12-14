@@ -5,6 +5,16 @@ description: Use when product unknowns need research, experiments, competitor ev
 
 # FB Discovery
 
+At intake, [record substantive side-chat handoffs](../../docs/fb/records.md#record-a-side-chat-handoff) in the parent job and verify the routing.
+
+On return, show the [latest Product/BFM Result](../../docs/fb/records.md#return-results-to-the-originating-stream) for the current item before suggesting more work. A passive note never starts a run.
+
+Default delivery follows [the replacement workflow](../../docs/fb/workflow.md):
+workstreams queue evidence; Product/BFM alone selects/coordinates execution.
+Named nonoverlapping implementation comes before ONE integrated final QA/UAT
+window. No per-slice QA/reviewer, mandatory Root or acknowledgment chain.
+Existing uncertain jobs, task identities and genuine safety gates stay protected.
+
 The graph is the product-delivery map. Workstream loops investigate and improve
 parts of it. Product/BFM navigates the graph, and Codex executes its approved
 sequence.
@@ -108,3 +118,5 @@ When this task is reopened, read the current workstream card and any linked
 `## Product/BFM Result` before starting a new mini-loop. A passive result notice
 does not start work or invoke `$bfm`; it only reports what Product/BFM decided
 or delivered from this workstream's earlier handoff.
+
+Use the [canonical beginner pause card](../../docs/fb/guardrails.md) for stops.

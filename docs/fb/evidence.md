@@ -21,6 +21,60 @@ Store complete command output and verification fingerprints in the authoritative
 QA artifact described by [records.md](records.md). Handoffs and chat link to it
 instead of copying logs.
 
+<!-- fb-security-first-delivery-start -->
+## Security-first, risk-proportionate delivery
+
+Deliver the smallest approved change that achieves the goal. Preserve the working
+candidate, newer accepted work and personal data. Select checks by changed risk,
+not coverage totals or ceremonies; stricter project rules remain controlling.
+
+Classify each finding before making it a blocker:
+
+- Confirmed security vulnerabilities, privacy breaches, data loss, crashes and
+  broken core journeys block the affected candidate until safely resolved or
+  explicitly dispositioned by the authorized owner under existing gates.
+  Credible unresolved material security risk requires its smallest discriminating
+  check; lack of reproduction alone does not prove safety.
+- Hardening suggestions, minor attribution errors, test portability, polish and
+  subjective preferences are normally nonblocking backlog. Elevate one only for
+  concrete user impact or an applicable explicit requirement.
+- Missing verification is unknown, not a pass or confirmed defect. Runner,
+  capacity, signing and delivery failures are execution/release gates, not proof
+  that the application crashed or is vulnerable. Name the actual gate.
+
+For each approved change, record the candidate, changed behavior, concrete risk,
+smallest meaningful check and completion condition. Implement without per-slice
+QA/test or reviewer gates. Product coordinates one integrated final candidate
+QA/UAT/security/core-journey window, including the applicable release checkpoint.
+Repair real failures within that same window and confirm affected failed proof
+only; reuse valid unaffected evidence under [verification reuse](records.md).
+Stop when that evidence is sufficient; recovery allowances are
+ceilings, not work quotas. A failed unchanged run does not authorize a retry.
+
+Use supported build stages with bounded settings appropriate to the actual Mac.
+Qualify a smaller method by evidence; preserve safety floors and shared-resource
+ownership. Existing specialists retain scoped decisions, implementation and
+quality evidence; Product/BFM coordinates priorities, dependencies, conflicts and
+overall release acceptance. Continue authorized routine work without another
+go-ahead. Report source, tests, artifacts, installation and deployment separately.
+
+| Situation | Smallest sufficient response |
+|---|---|
+| Small copy-only change | Relevant content/link/layout check; no unrelated full app suite. |
+| Changed storage admission formula | Boundary/save/data-preservation checks; reuse valid unrelated proof. |
+| Credible media-disclosure path | Investigate entrypoint-to-sink reachability; hold affected release while unresolved material risk remains. |
+| Reproduced save crash or lost trail | Candidate blocker: fix the cause and run the original case plus regression. |
+| TEST-only analytics attribution error | Normally nonblocking for an otherwise safe private trial; state impact and configuration/consent prerequisites without assuming those gates passed. |
+| A development test assumes /tmp | Test portability, not an installed-app crash; honor any explicit platform requirement. |
+| A build chat cannot receive work | Execution gate; report tests unrun, not a fabricated app failure or permission to duplicate the executor. |
+| The candidate changes after passing checks | Invalidate affected proof only; retain valid unaffected results. |
+| Scoped checks, review and required final checkpoint pass | Stop the loop; report the actual result and remaining Push Live gate. |
+
+This policy promises neither zero vulnerabilities nor conflict-free execution.
+Privacy, credential/spend, signing, device, ownership, lane, passive-handoff and
+release gates remain. Only **Push Live** retains its existing release authority.
+<!-- fb-security-first-delivery-end -->
+
 Use the seven-field Project Start Brief and Build For Me (BFM) boundary from
 [start.md](start.md). Execution begins only after approval and explicit `$bfm`;
 then prepare the execution and review evidence here.
@@ -105,7 +159,7 @@ review links, and says `Your input needed: none`. A handoff file is a Markdown
 artifact: it is not itself an owner transfer, review package, or release
 checkpoint.
 
-BFM runs every safe, locally executable verification check automatically before
+BFM runs every relevant, safe, locally executable verification check automatically before
 requesting user input. Do not ask the user to run a routine test or check that
 Codex can perform with the available repository, browser, simulator, build
 toolchain, or non-destructive deployment access. Record the command, result,

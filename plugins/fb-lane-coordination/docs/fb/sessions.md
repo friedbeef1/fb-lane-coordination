@@ -1,5 +1,10 @@
 # Repository-Local Sessions
 
+For default delivery sequencing, [the replacement workflow](workflow.md) controls:
+Product-selected scope and nonconflicting implementation, then ONE final QA/UAT
+window. Older detailed session/graph procedures below are compatibility/reference,
+not routine prerequisites or per-slice QA gates. Genuine safety requirements remain.
+
 Opted-in [control-loop](control-loop.md) stage events are clone-local
 operational evidence. Verification checkpoints record links and counts only;
 session recaps never copy JSONL, transcripts, raw prompts, complete outputs,

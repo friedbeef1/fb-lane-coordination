@@ -78,8 +78,10 @@ sequence.
 
 **Graph Engineering for Everyday People**
 
-GitHub package · **FB 0.10.6-beta**
-(`0.10.6-beta+codex.20261214023903`).
+[GitHub main](https://github.com/friedbeef1/fb-lane-coordination/tree/main) is the single release source. [Install, upgrade and check for drift](docs/setup.md#keep-flow-builder-in-sync-with-github).
+
+GitHub package · **FB 0.11.5-beta**
+(`0.11.5-beta+codex.20261214120520`).
 
 **FB is an open-source Codex plugin that turns scattered AI conversations into
 a living product-delivery graph.** It has six evidence-producing workstreams

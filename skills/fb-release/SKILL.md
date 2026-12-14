@@ -89,3 +89,14 @@ Treat release as one exact, auditable transaction.
 11. Require a new Codex task after plugin replacement so the next run loads the
     replaced skills and runtime. End this task without using the old in-memory
     plugin for further FB work.
+
+## Flow Builder maintainer releases
+
+For Flow Builder itself, GitHub main at https://github.com/friedbeef1/fb-lane-coordination.git
+is the single distribution source. Keep local development builds in isolated
+profiles. After every authorised release, refresh the Git marketplace with
+`codex plugin marketplace upgrade fb-lane`, reinstall with
+`codex plugin add fb-lane-coordination@fb-lane` and run
+`node tools/fb-github-sync.cjs` from the framework checkout. Record the result.
+Repeat the check after publishing closeout records. A local source requires
+authority to switch before release. Preserve unrelated settings and history.
