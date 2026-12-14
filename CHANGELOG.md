@@ -2,7 +2,7 @@
 
 ## 0.11.5-beta — 2026-12-14
 
-Build: `0.11.5-beta+codex.20261214120520`.
+Build: `0.11.5-beta+codex.20261214120520`. [PR #81](https://github.com/friedbeef1/fb-lane-coordination/pull/81) · [Verified upgrades and installation](docs/qa/TASK-FB-UNIFIED.md#live-release-verification).
 
 **What changed:** GitHub main is the single release source. This combines Product-first intake with the delivery coordinator, checkout recovery, complete handoff previews, one integrated verification pass and verified results in originating streams.
 

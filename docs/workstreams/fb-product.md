@@ -3,6 +3,10 @@
 Last Updated: 2026-12-14
 Lane: FB-Product/BFM
 
+## BFM ran · 14 Dec 2026 · Flow Builder 0.11.5
+
+[Published and verified](../qa/TASK-FB-UNIFIED.md#live-release-verification) · GitHub main and the active installation match on `0.11.5-beta+codex.20261214120520`. Both upgrade paths passed. Product verifies parity after each authorised release. Open a new task to load the skills.
+
 ## 14 December 2026 · Product as the default entry point
 
 [GitHub release verified](../qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification) · Product/BFM is the default in FB 0.10.6-beta. Direct specialist access remains available. Product completed the GitHub release.

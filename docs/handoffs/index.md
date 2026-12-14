@@ -10,11 +10,11 @@ Use this file as the first read for handoff discovery. `PROJECT_BOARD.md` remain
 
 ## Active / Decision-Relevant
 
-14 December 2026 · [TASK-FB-UNIFIED](TASK-FB-UNIFIED.md) · Product owns GitHub distribution and installation checks.
+14 December 2026 · [TASK-FB-UNIFIED](TASK-FB-UNIFIED.md) · Done · Current GitHub release: `0.11.5-beta+codex.20261214120520` · [Verified installation](../qa/TASK-FB-UNIFIED.md#live-release-verification).
 
 14 December 2026 · [TASK-FB-PRODUCT-ENTRY](TASK-FB-PRODUCT-ENTRY.md) · Product/BFM owns intake and distribution.
 
-Current GitHub release: `0.10.6-beta+codex.20261214023903` · [Verified public installation](../qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification).
+Previous GitHub release: `0.10.6-beta+codex.20261214023903` · [Verified public installation](../qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification).
 
 TASK-094 release: [PR #73](https://github.com/friedbeef1/fb-lane-coordination/pull/73) merged as `ad765f5`; exact Git marketplace and installed build verified.
 
