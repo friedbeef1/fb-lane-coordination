@@ -2,7 +2,7 @@
 
 ## 0.10.6-beta — 2026-12-14
 
-Build: `0.10.6-beta+codex.20261214023903`.
+Build: `0.10.6-beta+codex.20261214023903`. [Published through PR #79](https://github.com/friedbeef1/fb-lane-coordination/pull/79) · [Verified upgrade](docs/qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification).
 
 **What changed:** Describe your goal once in Product/BFM. Product routes questions to the relevant workstreams and sequences the work.
 
