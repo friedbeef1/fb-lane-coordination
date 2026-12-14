@@ -12,7 +12,7 @@ Use this file as the first read for handoff discovery. `PROJECT_BOARD.md` remain
 
 14 December 2026 · [TASK-FB-PRODUCT-ENTRY](TASK-FB-PRODUCT-ENTRY.md) · Product/BFM owns intake and distribution.
 
-Current published and installed release: `0.10.2-beta+codex.20260925083556` — TASK-094.
+Current GitHub release: `0.10.6-beta+codex.20261214023903` · [Verified public installation](../qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification).
 
 TASK-094 release: [PR #73](https://github.com/friedbeef1/fb-lane-coordination/pull/73) merged as `ad765f5`; exact Git marketplace and installed build verified.
 

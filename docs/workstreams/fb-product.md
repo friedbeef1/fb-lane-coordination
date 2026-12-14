@@ -1,11 +1,11 @@
 # FB-Product/BFM Control Centre Status
 
-Last Updated: 2026-08-05
+Last Updated: 2026-12-14
 Lane: FB-Product/BFM
 
 ## 14 December 2026 · Product as the default entry point
 
-[Routing result](../handoffs/TASK-FB-PRODUCT-ENTRY.md#productbfm-result) · Local onboarding and package checks passed. Direct specialist access remains available. Product owns release after approval.
+[GitHub release verified](../qa/TASK-FB-PRODUCT-ENTRY.md#live-release-verification) · Product/BFM is the default in FB 0.10.6-beta. Direct specialist access remains available. Product completed the GitHub release.
 
 <!-- FB-LANE:WORKSTREAM-SUMMARY:START -->
 ## Current
