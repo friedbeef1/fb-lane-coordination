@@ -16,4 +16,4 @@ Check delivery state transitions, checkout recovery, handoff coverage, the Produ
 
 ## Release checkpoint
 
-Plan: run the candidate preflight, full readiness and GitHub checks, then verify GitHub main, the Git-backed marketplace and all installed files. Prove a second check is a no-op.
+The first readiness run on cf7d029 caught a missing evaluation link in generated project guidance. Focused evaluation also caught missing repair instructions in the BFM skill. Restored both, aligned the FAQ and retained the existing checks. Plan: the repaired candidate requires full local and GitHub validation, then Git-backed installation and a second read-only parity check.

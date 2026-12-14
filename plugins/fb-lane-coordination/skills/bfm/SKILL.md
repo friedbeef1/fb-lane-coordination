@@ -1,12 +1,12 @@
 ---
 name: bfm
-description: Use when Product/BFM selects, coordinates, executes or closes queued workstream handoffs.
+description: Coordinate and deliver queued handoffs in Product/BFM.
 ---
 
 # Build For Me
 
 Start in Product/BFM by default. [Route the goal once](../../docs/fb/start.md#how-product-distributes-a-request).
-Direct specialist chats remain optional. Planning can precede `$bfm`.
+Direct specialist chats remain optional. Plan freely.
 Only an explicit user `$bfm` in Product/BFM starts implementation.
 Setup and notices stay passive.
 
@@ -18,7 +18,7 @@ If inventory is incomplete, provide all seven prompts for manual recovery withou
 
 At intake, [record substantive side-chat handoffs](../../docs/fb/records.md#record-a-side-chat-handoff) in the parent job and verify the routing.
 
-As each item settles, [return its dated result](../../docs/fb/records.md#return-results-to-the-originating-stream) to every originating card and verified chat. Check chat delivery separately from execution. Reuse prior proof without rerunning settled work.
+On settlement [return dated results](../../docs/fb/records.md#return-results-to-the-originating-stream) to every originating card and verified chat. Verify chat delivery separately. Reuse prior proof.
 
 Execute only in the exact Product/BFM main task. Elsewhere prepare a parent
 handoff; a sidechat requires its existing named one-off exception before mutation.
@@ -45,14 +45,15 @@ Assignment, native dispatch acceptance, actual start and completion are distinct
 Unknown dispatch retains ownership until actual terminal/cancellation proof.
 A docs edit does not cancel an old job. Do not send competing invocations.
 
-Only actual shared build/device work needs existing resource admission; ordinary
-planning/editing does not require Root. A blocked dispatch does not block unrelated
-safe work. Keep chats/IDs/history and dirty source; repair setup only for real drift.
+Require admission for shared builds/devices. Continue independent safe work.
+Preserve chats, IDs, history and dirty source. Repair only real setup drift.
 
 Apply [security-first delivery](../../docs/fb/evidence.md#security-first-risk-proportionate-delivery)
-and [autonomy.md](../../docs/fb/autonomy.md). Preserve privacy, user data,
+and [Autonomous BFM](../../docs/fb/autonomy.md). Preserve privacy, user data,
 credential/spend, destructive, resource and device gates. Only **Push Live**
 authorizes public merge/publication/deployment. Local install has its own authority.
-No MCP server, mandatory graph/session promotion or repeated routine okay.
+No MCP, graph promotion or repeated okay required.
+
+Make the smallest **sufficient and causally relevant** correction. Retest the original failed scenario and run a focused regression.
 
 Use the [canonical beginner pause card](../../docs/fb/guardrails.md) for stops.

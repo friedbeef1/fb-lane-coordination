@@ -5575,7 +5575,7 @@ Keep current chats, IDs, history, dirty app work and stricter safety rules.
 - Finding severity, proportional proof and sufficient-evidence stopping:
   [Security-first delivery](docs/fb/evidence.md#security-first-risk-proportionate-delivery)
 - Test This Now and Verification Handoff: [evidence.md](docs/fb/evidence.md)
-- [FB guide](docs/fb/README.md)
+- [FB guide](docs/fb/README.md) and [evaluation guidance](docs/fb/evals.md)
 - First project, plan, lanes, or approval: [start.md](docs/fb/start.md)
 - Ownership, BFM execution, and closeout: [workflow.md](docs/fb/workflow.md)
 - Sidechat-parent routing and recovery: [guardrails.md](docs/fb/guardrails.md) and [the project sidechat rule](docs/sidechat-parent-thread-routing.md).
