@@ -238,3 +238,32 @@ remaining gate. UI work also needs actual visual verification: text must not
 clip or spill, expected theme/assets must load, and responsive/interactions must
 be checked. If external services were touched, record test mode, created
 records/resources, cleanup evidence, or the pending cleanup gate.
+
+## Permanent regression checks
+
+During an authorised setup or first implementation, inventory existing tests and seed a nonempty `.fb-regressions.json` array at the repository root. Link native suites instead of replacing them. During intake read the register without running it. For each confirmed bug, retain its stable ID, trigger, expected outcome, affected surfaces and a failing example. Reuse existing coverage when it reproduces the problem. Verify failure before fixing where safe, then record a pass. For an unavailable baseline record why. Keep prior IDs through replacements and document changes in the handoff.
+
+Example entry in the array:
+
+```json
+[{"id":"card-title","risk":"Caption hides a face","surface":"Mobile and desktop, both themes","kind":"automated","test":"tests/card.test.js","steps":"Open the card with a long title at both widths","expected":"Caption clears the face"}]
+```
+
+For a manual check use kind `manual`, replace test with `owner` and `reason`, and give reproducible steps. Use synthetic fixtures. Never copy private input, recordings or credentials into evidence. Review changes against the trusted prior register. Never run untrusted commands from a register. Test changes require the same scrutiny as code.
+
+Use the bundled checker from the plugin root. Save the prior array from the approved base outside the checkout. Use a dash only on first adoption when no register existed. Report that distinction.
+
+```sh
+node tools/fb-regression.cjs ROOT PRIOR.json
+node tools/fb-regression.cjs ROOT PRIOR.json CANDIDATE RECEIPT.json
+```
+
+Run relevant checks during the single integrated QA window. Include the original flow, equivalent entry points, recovery and supported platform variants. For visual bugs check actual rendering, bounds and overlap at narrow and wide sizes with long content, themes and offline modes where offered. For every release and Ready to ship decision run all registered cases and supported journeys on the exact candidate. Use an immutable build identity covering uncommitted changes and assets. Never carry results across builds.
+
+Product must review actual output and verify a receipt before sign-off. Use the first command's digest, candidate and a results array containing one row per ID, with id, status, environment and evidence reference. Example row:
+
+```json
+{"id":"card-title","status":"passed","environment":"Chromium 412 and 1280, both themes","evidence":"qa/report.md#card-title"}
+```
+
+The second command checks completeness and identity, not truth of evidence. It never runs tests or publishes. Missing, failed, skipped, stale or blocked checks prevent sign-off. Report owner, reason and next step. Keep the existing release and safety gates. Add the check to existing authorised CI where appropriate. Otherwise record the local command and run it during BFM. No extra lane, background execution or service is required.

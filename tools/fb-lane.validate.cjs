@@ -88,6 +88,7 @@ for (const dir of ['skills', 'plugins/fb-lane-coordination/skills']) {
   }
 }
 
+run('permanent regression contract', 'node', ['--test', 'tools/fb-regression.test.cjs']);
 run('regression tests', 'node', ['tools/fb-lane.test.cjs']);
 run('checkout migration guard tests', 'node', ['tools/fb-checkout-migration.test.cjs']);
 run('focused session tests', 'node', ['tools/fb-session.test.cjs']);

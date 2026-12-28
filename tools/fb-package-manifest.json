@@ -2,6 +2,8 @@
   "PRIVACY.md",
   "ACCESSIBILITY.md",
   "tools/fb-lane.cjs",
+  "tools/fb-regression.cjs",
+  "tools/fb-regression.test.cjs",
   "tools/fb-coordination.cjs",
   "tools/fb-coordination.test.cjs",
   "tools/fb-coordination-guidance.test.cjs",
