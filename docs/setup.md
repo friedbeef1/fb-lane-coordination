@@ -19,8 +19,8 @@ FB currently supports Codex only. Start with the
 [Codex platform guide](../platforms/codex/README.md); this page is for fallback
 setup paths when you are not installing through the plugin flow.
 
-The GitHub package is **FB 0.11.5-beta** build
-`0.11.5-beta+codex.20261214120520`.
+The GitHub package is **FB 0.11.6-beta** build
+`0.11.6-beta+codex.20261228123158`.
 
 ## Install or update from GitHub
 

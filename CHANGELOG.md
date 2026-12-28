@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.6-beta — 2026-12-28
+
+Build: `0.11.6-beta+codex.20261228123158`.
+
+**What changed:** Product now keeps regression cases across runs. A local checker verifies register coverage and candidate evidence.
+
+**Why it matters:** A fix remains testable when related screens or platforms change.
+
+**Compatibility:** Existing projects can adopt the register on the next authorised run. No extra service or release authority.
+
+**Installation or upgrade:** Follow [GitHub installation](docs/setup.md#keep-flow-builder-in-sync-with-github).
+
 ## 0.11.5-beta — 2026-12-14
 
 Build: `0.11.5-beta+codex.20261214120520`. [PR #81](https://github.com/friedbeef1/fb-lane-coordination/pull/81) · [Verified upgrades and installation](docs/qa/TASK-FB-UNIFIED.md#live-release-verification).

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "permanent-coverage",
+    "surface": "Flow Builder CLI and Quick BFM",
+    "risk": "A previously covered failure loses its check or reuses stale evidence",
+    "kind": "automated",
+    "test": "tools/fb-regression.test.cjs",
+    "steps": "Run node --test tools/fb-regression.test.cjs",
+    "expected": "Reject stale, skipped and missing evidence and preserve native tests"
+  }
+]

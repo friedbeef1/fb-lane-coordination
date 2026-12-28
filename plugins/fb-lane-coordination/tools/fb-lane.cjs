@@ -2770,6 +2770,8 @@ Read back the source reference, parent job, status, owner, next gate and
 handoff/index/board/card links before reporting a verified handoff. Keep
 execution and release with Product/BFM.
 
+Keep a permanent regression check for each confirmed bug. During integrated QA run affected cases across equivalent flows. Before Ready to ship or release, verify the full register against the exact candidate. See [permanent regression checks](docs/fb/evidence.md#permanent-regression-checks).
+
 As work settles, Product/BFM [returns a dated result](fb/records.md#return-results-to-the-originating-stream) to each originating card and verified chat. Reuse prior proof and record any pending chat delivery.
 `;
 }

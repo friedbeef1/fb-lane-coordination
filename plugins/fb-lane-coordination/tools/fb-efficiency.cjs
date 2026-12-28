@@ -361,6 +361,16 @@ function verificationBudget(paths, checkpoint = {}) {
 }
 
 function selectAutomatedChecks(paths = [], repoRoot = process.cwd()) {
+  const checks = selectProjectChecks(paths, repoRoot);
+  const register = '.fb-regressions.json';
+  if (fs.existsSync(path.join(repoRoot, register)) || paths.includes(register)) {
+    checks.unshift({ id: 'regression-register', command: process.execPath,
+      args: [path.join(__dirname, 'fb-regression.cjs'), '.'], timeoutMs: 30000 });
+  }
+  return checks;
+}
+
+function selectProjectChecks(paths, repoRoot) {
   const surface = classifyChangedSurface(paths);
   const configPath = path.join(path.resolve(repoRoot), '.fb-lane.json');
   let config = {};
@@ -454,7 +464,7 @@ function automatedVerificationDecision(input = {}) {
   } else if (!safetyPassed) {
     status = 'Blocked';
     reason = safetyRequired ? 'Sensitive changes require a passed safety gate.' : 'The safety gate is unresolved.';
-  } else if (sameCandidate && checksPassed) {
+  } else if (sameCandidate && checksPassed && checks.every(c => c.id !== 'regression-register' || c.result === 'passed')) {
     status = 'Ready to ship';
     reason = 'Required automated checks passed for the current candidate.';
   }

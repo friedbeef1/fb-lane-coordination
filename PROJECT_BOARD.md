@@ -13,6 +13,7 @@
 
 | ID | Status | Owner | Area | Scope | Affected Screens / Locks | Links & Deliverables |
 |---|---|---|---|---|---|---|
+| TASK-FB-REGRESSION | Staging QA | Product/BFM | Permanent regression checks | Shared register, review and release evidence | Skills, tools, docs | [Handoff](docs/handoffs/TASK-FB-REGRESSION.md) · [QA](docs/qa/TASK-FB-REGRESSION.md) |
 | TASK-FB-UNIFIED | Done | Product/BFM | Unified distribution | Published 0.11.5 on GitHub main and verified the maintainer installation | Released | [Handoff](docs/handoffs/TASK-FB-UNIFIED.md) · [QA](docs/qa/TASK-FB-UNIFIED.md) |
 | TASK-FB-PRODUCT-ENTRY | Done | Product/BFM | Product as the default entry point | Route goals to relevant workstreams and retain direct specialist access | No locks · GitHub 0.10.6-beta published via [PR #79](https://github.com/friedbeef1/fb-lane-coordination/pull/79) | [Handoff](docs/handoffs/TASK-FB-PRODUCT-ENTRY.md) · [QA](docs/qa/TASK-FB-PRODUCT-ENTRY.md) |
 | TASK-098 | Blocked | Product/BFM current task | Flow Builder `0.10.5-beta+codex.20261009115545` | GitHub published and installed; official submission In review | OpenAI review/approval — no remaining routine user approval | [Handoff](docs/handoffs/TASK-098.md); [QA](docs/qa/TASK-098.md) |
@@ -51,6 +52,19 @@
 | TASK-Q-20260713-SIDECHAT-PARENT | Done | FB-Product | Coordination | Define and distribute a parent-thread-only sidechat handoff rule for this project and the Codex FB-Lane plugin | `docs/sidechat-parent-thread-routing.md`, `AGENTS.md`, bundled FB-Lane coordination skills and docs | [Handoff](docs/handoffs/TASK-Q-20260713-SIDECHAT-PARENT.md); released in [PR #39](https://github.com/friedbeef1/fb-lane-coordination/pull/39) as `0.2.0-beta+codex.20260716052513` |
 
 ---
+
+### TASK-FB-REGRESSION - Permanent regression checks
+
+* **Owner / Thread**: Flow Builder Product, 28 December 2026.
+* **Scope**: Framework only. Keep private project registers local.
+* **Goal Alignment Session**:
+    * **Objective**: Keep confirmed failures covered after a fix.
+    * **Key Results**: Catch missing cases and mismatched candidate evidence.
+    * **Definition of Done**: Verified package, instructions and release checks.
+    * **Gate / Review Point**: Verify the installed package against GitHub main.
+    * **Approval**: approved — maintainer authorised Push Live for Flow Builder.
+    * **Justification**: Repeated failures escaped checks limited to one screen.
+* **Links & Deliverables**: [Handoff](docs/handoffs/TASK-FB-REGRESSION.md) · [QA](docs/qa/TASK-FB-REGRESSION.md).
 
 ### TASK-FB-UNIFIED - One GitHub release source
 

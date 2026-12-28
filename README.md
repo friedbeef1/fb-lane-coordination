@@ -80,8 +80,8 @@ sequence.
 
 [GitHub main](https://github.com/friedbeef1/fb-lane-coordination/tree/main) is the single release source. [Install, upgrade and check for drift](docs/setup.md#keep-flow-builder-in-sync-with-github).
 
-GitHub package · **FB 0.11.5-beta**
-(`0.11.5-beta+codex.20261214120520`).
+GitHub package · **FB 0.11.6-beta**
+(`0.11.6-beta+codex.20261228123158`).
 
 **FB is an open-source Codex plugin that turns scattered AI conversations into
 a living product-delivery graph.** It has six evidence-producing workstreams
@@ -374,3 +374,5 @@ not require comprehensive transcript capture or hosted telemetry. See
 
 Technical identifiers such as `fb-lane`, `fb-lane-coordination`, plugin IDs,
 commands, MCP names, and paths remain unchanged.
+
+Keep a permanent regression check for each confirmed bug. During integrated QA run affected cases across equivalent flows. Before Ready to ship or release, verify the full register against the exact candidate. See [permanent regression checks](docs/fb/evidence.md#permanent-regression-checks).

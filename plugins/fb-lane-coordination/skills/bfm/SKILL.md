@@ -57,3 +57,5 @@ No MCP, graph promotion or repeated okay required.
 Make the smallest **sufficient and causally relevant** correction. Retest the original failed scenario and run a focused regression.
 
 Use the [canonical beginner pause card](../../docs/fb/guardrails.md) for stops.
+
+Require [permanent regressions](../../docs/fb/evidence.md#permanent-regression-checks).

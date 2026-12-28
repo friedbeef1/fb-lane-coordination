@@ -100,3 +100,5 @@ profiles. After every authorised release, refresh the Git marketplace with
 `node tools/fb-github-sync.cjs` from the framework checkout. Record the result.
 Repeat the check after publishing closeout records. A local source requires
 authority to switch before release. Preserve unrelated settings and history.
+
+Keep a permanent regression check for each confirmed bug. During integrated QA run affected cases across equivalent flows. Before Ready to ship or release, verify the full register against the exact candidate. See [permanent regression checks](../../docs/fb/evidence.md#permanent-regression-checks).

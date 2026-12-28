@@ -39,8 +39,8 @@ FB harness. **FB — Graph Engineering for Everyday People** is an open-source
 Codex plugin that turns scattered AI conversations into a living
 product-delivery graph. It has six evidence-producing workstreams plus one
 Product/BFM control centre and seven pinned repository-scoped Codex tasks. The
-GitHub package is **FB 0.11.5-beta**
-`0.11.5-beta+codex.20261214120520`.
+GitHub package is **FB 0.11.6-beta**
+`0.11.6-beta+codex.20261228123158`.
 
 The visible workflow is **Goal → Split → only the relevant workstreams →
 Verify evidence → Merge findings → Implement → Verify candidate → One clear
@@ -131,3 +131,5 @@ an endless repair loop. See [project-local continuous learning](docs/fb/learning
 Keep `fb-lane`, plugin IDs, MCP names, commands, and configured technical paths
 unchanged. The pack owns operating policy; project instructions own current
 facts and stricter local rules.
+
+Keep a permanent regression check for each confirmed bug. During integrated QA run affected cases across equivalent flows. Before Ready to ship or release, verify the full register against the exact candidate. See [permanent regression checks](docs/fb/evidence.md#permanent-regression-checks).
