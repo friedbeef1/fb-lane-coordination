@@ -10,9 +10,9 @@ Use this file as the first read for handoff discovery. `PROJECT_BOARD.md` remain
 
 ## Active / Decision-Relevant
 
-28 December 2026 · [TASK-FB-REGRESSION](TASK-FB-REGRESSION.md) · Permanent regression checks · Staging QA.
+28 December 2026 · [TASK-FB-REGRESSION](TASK-FB-REGRESSION.md) · Permanent regression checks · Done · [Published 0.11.6](../qa/TASK-FB-REGRESSION.md#live-release-verification).
 
-14 December 2026 · [TASK-FB-UNIFIED](TASK-FB-UNIFIED.md) · Done · Current GitHub release: `0.11.5-beta+codex.20261214120520` · [Verified installation](../qa/TASK-FB-UNIFIED.md#live-release-verification).
+14 December 2026 · [TASK-FB-UNIFIED](TASK-FB-UNIFIED.md) · Done · Previous GitHub release: `0.11.5-beta+codex.20261214120520` · [Verified installation](../qa/TASK-FB-UNIFIED.md#live-release-verification).
 
 14 December 2026 · [TASK-FB-PRODUCT-ENTRY](TASK-FB-PRODUCT-ENTRY.md) · Product/BFM owns intake and distribution.
 

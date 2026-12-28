@@ -2,7 +2,7 @@
 
 ## 0.11.6-beta — 2026-12-28
 
-Build: `0.11.6-beta+codex.20261228123158`.
+Build: `0.11.6-beta+codex.20261228123158`. [Release evidence](docs/qa/TASK-FB-REGRESSION.md#live-release-verification).
 
 **What changed:** Product now keeps regression cases across runs. A local checker verifies register coverage and candidate evidence.
 
