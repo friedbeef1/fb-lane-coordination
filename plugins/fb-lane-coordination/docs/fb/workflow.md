@@ -174,4 +174,4 @@ not a quota of tests, approvals or work to create.
 The board label `Staging QA` means a candidate awaits verification. Record the actual environment separately.
 For a failure, send a fresh delta repair packet with the failed criterion, changed files and evidence. See [recovery](autonomy.md).
 
-Keep a permanent regression check for each confirmed bug. During integrated QA run affected cases across equivalent flows. Before Ready to ship or release, verify the full register against the exact candidate. See [permanent regression checks](evidence.md#permanent-regression-checks).
+Retain [permanent checks](evidence.md#permanent-regression-checks) for every confirmed bug. Verify them before release.
