@@ -1,7 +1,9 @@
 # FB-Product/BFM Control Centre Status
 
-Last Updated: 2026-12-14
+Last Updated: 2026-12-28
 Lane: FB-Product/BFM
+
+BFM ran · 28 Dec 2026 · Permanent regression checks. [PR #83](https://github.com/friedbeef1/fb-lane-coordination/pull/83) merged 439c591 as 12b9fa1. The installed Git marketplace package matched all 111 files. Product owns future release verification. [Evidence](../qa/TASK-FB-REGRESSION.md#live-release-verification)
 
 ## BFM ran · 14 Dec 2026 · Flow Builder 0.11.5
 
